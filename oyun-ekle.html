@@ -103,6 +103,7 @@ canvas{display:none}
     <h2><span class="n">3</span>Oyunun bilgilerini yazın</h2>
     <div class="fields">
       <div class="f full"><label for="ad">Oyunun adı *</label><input id="ad" maxlength="40" placeholder="Örn. Osmanlı Kuruluş Yarışı"></div>
+      <div class="f full"><label for="bolum">Sitedeki bölümü *</label><select id="bolum"><option value="">(bölüm listesi yükleniyor…)</option></select><small class="hint" id="bolHint"></small></div>
       <div class="f"><label for="sinif">Sınıf *</label><select id="sinif"></select></div>
       <div class="f"><label for="ders">Ders *</label><input id="ders" list="dersler" placeholder="Örn. Sosyal Bilgiler"><datalist id="dersler"><option>Sosyal Bilgiler</option><option>Matematik</option><option>Fen Bilimleri</option><option>Türkçe</option><option>İngilizce</option><option>Din Kültürü ve Ahlak Bilgisi</option><option>Hayat Bilgisi</option><option>T.C. İnkılap Tarihi ve Atatürkçülük</option><option>Genel Kültür</option></datalist></div>
       <div class="f"><label for="konu">Konu / Ünite *</label><input id="konu" maxlength="50" placeholder="Örn. Millî Mücadele"></div>
@@ -119,13 +120,18 @@ canvas{display:none}
     <p class="hint" style="margin-bottom:10px">Önce aşağıdaki dosyaları bilgisayarınıza indirin:</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap" id="dls"><span class="hint">Önce 1. adımda oyun dosyasını seçin.</span></div>
 
+    <ol class="how" style="margin-top:16px" id="howNew">
+      <li><b>Hepsini birlikte yükleyin:</b> <a id="upLink" target="_blank" rel="noopener">GitHub yükleme sayfasını açın</a>, yukarıda indirdiğiniz dosyaların <b>hepsini</b> (oyun, görsel ve <b>index.html</b>) birlikte sayfaya sürükleyin.</li>
+      <li>En alttaki yeşil <span class="kbd g">Commit changes</span> düğmesine basın.</li>
+      <li><b>Bekleyin:</b> 1-2 dakika sonra siteyi yenileyin. Oyununuz seçtiğiniz bölümde <b>YENİ</b> etiketiyle görünecek. 🎉</li>
+    </ol>
+    <div id="howOld" style="display:none">
     <ol class="how" style="margin-top:16px">
-      <li><b>Dosyaları yükleyin:</b> <a id="upLink" target="_blank" rel="noopener">GitHub yükleme sayfasını açın</a>, indirdiğiniz dosyaları sayfaya sürükleyip bırakın, en alttaki yeşil <span class="kbd g">Commit changes</span> düğmesine basın.</li>
+      <li><b>Dosyaları yükleyin:</b> <a id="upLink2" target="_blank" rel="noopener">GitHub yükleme sayfasını açın</a>, indirdiğiniz dosyaları sayfaya sürükleyip bırakın, en alttaki yeşil <span class="kbd g">Commit changes</span> düğmesine basın.</li>
       <li><b>Listeye satırı ekleyin:</b> Aşağıdaki satırı <button class="btn navy" id="copyBtn" style="padding:2px 12px;font-size:.95rem" disabled>📋 Kopyala</button>, sonra <a id="edLink" target="_blank" rel="noopener">index.html düzenleme sayfasını açın</a>.
         <div class="code" id="line">Bilgileri doldurunca satır burada oluşacak…</div>
-        Sayfada <b><code>const OYUNLAR = [</code></b> listesini bulun. Listenin <b>en altındaki</b> <b><code>];</code></b> satırının <b>hemen üstüne</b> tıklayıp <span class="kbd">Ctrl</span> + <span class="kbd">V</span> ile yapıştırın. Sağ üstteki yeşil <span class="kbd g">Commit changes…</span> düğmesine, açılan pencerede yine <span class="kbd g">Commit changes</span> düğmesine basın.</li>
-      <li><b>Bekleyin:</b> 1-2 dakika sonra siteyi yenileyin. Oyununuz <b>YENİ</b> etiketiyle görünecek. 🎉</li>
-    </ol>
+        Sayfada <b><code>const OYUNLAR = [</code></b> listesini bulun. Listenin <b>en altındaki</b> <b><code>];</code></b> satırının <b>hemen üstüne</b> yapıştırın → <span class="kbd g">Commit changes…</span> → <span class="kbd g">Commit changes</span>.</li>
+    </ol></div>
     <p class="where">GitHub hesabı: <input id="acct" value="cagfenoyun" style="font-family:inherit;font-weight:700;border:2px solid #d5daf0;border-radius:8px;padding:0 6px;width:150px"> · depo: <input id="repo" value="cagfenoyun.github.io" style="font-family:inherit;font-weight:700;border:2px solid #d5daf0;border-radius:8px;padding:0 6px;width:200px"></p>
   </section>
 </div>
@@ -143,6 +149,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const js=s=>String(s??"").replace(/\\/g,"\\\\").replace(/"/g,"\\\"").replace(/\n/g," ").trim();
 const EMO=["🎮","🗺️","📍","💰","🔐","🎡","🃏","🔤","✍️","🧩","🏆","⚔️","🏰","🛡️","📜","🕌","🌍","🧭","🔬","🧪","🌱","➗","📐","🔢","📚","🗣️","🎵","🚀","⭐","🦅"];
+const M1="/*VERI_BASLANGIC*/", M2="/*VERI_BITIS*/";
+let IDX=null, IDXDATA=null;
+function loadIdx(text){
+  try{ const a=text.indexOf(M1), b=text.indexOf(M2); if(a<0||b<0) throw 0;
+    IDXDATA=new Function(text.slice(a+M1.length,b)+"\n;return {SITE,BOLUMLER,OYUNLAR};")(); IDX=text;
+    $("bolum").innerHTML=IDXDATA.BOLUMLER.map(b=>`<option value="${esc(b.id)}">${esc(b.ikon)} ${esc(b.baslik)}</option>`).join("");
+    $("bolHint").textContent="Yeni bölüm açmak ya da sırayı değiştirmek için “Oyunları düzenle” sayfasını kullanın.";
+  }catch(e){ IDX=null; $("bolum").innerHTML=`<option value="">(bölüm listesi okunamadı)</option>`; $("bolHint").textContent="Bölüm listesi okunamadı; satırı elle ekleme yöntemi kullanılacak."; }
+  update();
+}
+fetch("index.html",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(loadIdx).catch(()=>loadIdx(""));
 let ikon="🎮", htmlFile=null, htmlName="", imgBlob=null, imgName="", imgURL="";
 const today=new Date(); const tarih=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 
@@ -188,7 +205,7 @@ dropZone($("dropI"),$("fI"),f=>{
   };
   img.src=URL.createObjectURL(f);
 });
-["ad","sinif","ders","konu","tur","acik","acct","repo","url"].forEach(id=>$(id).addEventListener("input",update));
+["ad","sinif","ders","konu","tur","acik","acct","repo","url","bolum"].forEach(id=>$(id).addEventListener("input",update));
 
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 
@@ -203,24 +220,32 @@ function update(){
     <h3>${esc(ad||"Oyunun adı")}</h3><p>${esc(acik||"Kısa açıklama burada görünecek.")}</p><div class="meta"><span class="tur">${esc(tur||"Nasıl oynanır?")}</span><span class="go">Oyna ▶</span></div>`;
   $("pGroup").textContent=`${sinif?sinif+". Sınıf":"Okul Geneli"} · ${ders||"Ders"} · ${konu||"Konu"}`;
   // eksikler
-  const miss=[]; if(mode==="file"&&!htmlFile)miss.push("oyun dosyası (1. adım)"); if(mode==="link"&&!linkOK)miss.push("oyunun adresi (1. adım, https:// ile başlamalı)"); if(!ad)miss.push("oyunun adı"); if(!ders)miss.push("ders"); if(!konu)miss.push("konu");
+  const miss=[]; if(IDX&&!$("bolum").value)miss.push("bölüm"); if(mode==="file"&&!htmlFile)miss.push("oyun dosyası (1. adım)"); if(mode==="link"&&!linkOK)miss.push("oyunun adresi (1. adım, https:// ile başlamalı)"); if(!ad)miss.push("oyunun adı"); if(!ders)miss.push("ders"); if(!konu)miss.push("konu");
   $("fMsg").innerHTML = miss.length ? `<div class="warn">Eksik: ${miss.join(", ")}</div>` : `<div class="ok">✅ Bilgiler tamam!</div>`;
   $("s3").classList.toggle("done",!miss.length);
   // satır
   if(!miss.length){
-    $("line").textContent=`  {sinif:${sinif}, ders:"${js(ders)}", konu:"${js(konu)}", ad:"${js(ad)}", dosya:"${js(dosya)}", ikon:"${ikon}", aciklama:"${js(acik)}", tur:"${js(tur)}", gorsel:"${imgBlob?imgName:""}", tarih:"${tarih}"},`;
+    $("line").textContent=`  {bolum:"${js($("bolum").value)}", sinif:${sinif}, ders:"${js(ders)}", konu:"${js(konu)}", ad:"${js(ad)}", dosya:"${js(dosya)}", ikon:"${ikon}", aciklama:"${js(acik)}", tur:"${js(tur)}", gorsel:"${imgBlob?imgName:""}", tarih:"${tarih}"},`;
     $("copyBtn").disabled=false;
   } else { $("line").textContent="Bilgileri doldurunca satır burada oluşacak…"; $("copyBtn").disabled=true; }
   // indirme düğmeleri
   const dl=[];
   if(htmlFile&&mode==="file") dl.push(`<button class="btn" id="dlH">⬇️ ${esc(htmlName)}</button>`);
   if(imgBlob) dl.push(`<button class="btn navy" id="dlI">⬇️ ${esc(imgName)}</button>`);
+  if(IDX && !miss.length) dl.push(`<button class="btn green" id="dlX">⬇️ index.html (oyun eklenmiş)</button>`);
   $("dls").innerHTML = dl.length ? dl.join("") : `<span class="hint">${mode==="link"?"Link ile eklemede dosya yüklemeniz gerekmez (görsel seçtiyseniz o burada çıkar). Doğrudan 2. maddeye geçin.":"Önce 1. adımda oyun dosyasını seçin."}</span>`;
   if(htmlFile&&mode==="file") $("dlH").onclick=()=>download(htmlFile.slice(0,htmlFile.size,"text/html"),htmlName);
   if(imgBlob) $("dlI").onclick=()=>download(imgBlob,imgName);
+  if(IDX && !miss.length) $("dlX").onclick=()=>{
+    const a=IDX.indexOf(M1)+M1.length, b=IDX.indexOf(M2), blk=IDX.slice(a,b);
+    const k=blk.lastIndexOf("];"); // OYUNLAR listesinin sonu
+    const nb=blk.slice(0,k)+$("line").textContent.trim()+"\n"+blk.slice(k);
+    download(new Blob([IDX.slice(0,a)+nb+IDX.slice(b)],{type:"text/html"}),"index.html");
+  };
+  $("howNew").style.display=IDX?"":"none"; $("howOld").style.display=IDX?"none":"";
   // bağlantılar
   const acct=$("acct").value.trim()||"cagfenoyun", repo=$("repo").value.trim()||"cagfenoyun.github.io";
-  $("upLink").href=`https://github.com/${acct}/${repo}/upload/main`;
+  $("upLink").href=$("upLink2").href=`https://github.com/${acct}/${repo}/upload/main`;
   $("edLink").href=`https://github.com/${acct}/${repo}/edit/main/index.html`;
   $("s4").classList.toggle("done",!miss.length);
 }

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyunları Düzenle — Çağfen Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a5c;--navy2:#13268a;--gold:#ffc83d;--gold-d:#c98a00;--cream:#f7f8ff;--ink:#1c2340;--mute:#6a7396;--red:#c1121f;--green:#15a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--cream);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+a{color:var(--navy2)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+header h1{font-size:1.7rem;color:var(--gold);line-height:1}
+header p{opacity:.85;font-weight:600;font-size:.98rem}
+.hb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--red);color:#fff;font-weight:800;font-size:1.02rem;padding:7px 16px;border-radius:12px;box-shadow:0 4px 0 #7d0a12;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.navy{background:var(--navy2);box-shadow:0 4px 0 #050d33}
+.btn.light{background:#fff;color:var(--navy);box-shadow:0 4px 0 #c9cfee}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #0f7a36}
+.btn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 var(--gold-d)}
+.btn:disabled{opacity:.4;cursor:default}
+.dirty{background:#fde68a;color:#5a4300;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.95rem;display:none}
+.dirty.on{display:inline-block}
+main{max-width:1300px;margin:0 auto;padding:18px 18px 60px}
+.help{background:#fff;border-radius:16px;padding:12px 16px;border-left:8px solid var(--gold);font-weight:600;color:#4b5478;margin-bottom:16px;line-height:1.45}
+.help b{color:var(--navy)}
+.load{background:#fff;border-radius:20px;padding:26px;text-align:center;box-shadow:0 6px 0 #dfe3f5}
+.drop{border:3px dashed #c9cfee;border-radius:16px;padding:22px;font-weight:700;color:var(--mute);cursor:pointer;display:block;margin-top:14px}
+.drop:hover,.drop.over{border-color:var(--gold);background:#fffaf0}
+.drop input{display:none}
+.sec{background:#fff;border-radius:20px;padding:14px 16px 16px;margin-bottom:18px;box-shadow:0 6px 0 #dfe3f5;border:3px solid transparent}
+.sec.hold{background:#fff7e6;border-color:#f3d27a}
+.sh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.sh .ik{width:58px;font-size:1.6rem;text-align:center;padding:4px;border-radius:12px;border:2px solid #d5daf0;font-family:inherit}
+.sh .tt{flex:1 1 260px;font-family:inherit;font-size:1.45rem;font-weight:800;color:var(--navy);border:2px solid transparent;border-radius:12px;padding:2px 10px;background:#f6f7fd}
+.sh .st{flex:1 1 220px;font-family:inherit;font-size:1.05rem;font-weight:700;color:var(--mute);border:2px solid transparent;border-radius:12px;padding:4px 10px;background:#f6f7fd}
+.sh input:hover{border-color:#d5daf0}.sh input:focus{outline:none;border-color:var(--gold);background:#fff}
+.sh .cnt{font-weight:800;color:var(--mute)}
+.sb{display:flex;gap:6px}
+.ib{width:40px;height:40px;border-radius:12px;background:#f1f3fb;font-size:1.15rem;color:var(--navy);font-weight:800}
+.ib:hover{background:#e3e7f7}
+.ib.del:hover{background:#fee2e2}
+.ib:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;min-height:96px;padding:6px;border-radius:14px;transition:background .15s}
+.grid.over{background:#fff4d6;outline:3px dashed var(--gold)}
+.grid .empty{grid-column:1/-1;display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:700;border:3px dashed #e3e7f7;border-radius:14px;min-height:84px}
+.cd{background:#fbfcff;border:3px solid #e3e7f7;border-radius:16px;overflow:hidden;cursor:grab;position:relative;transition:transform .1s,box-shadow .1s;user-select:none}
+.cd:hover{border-color:#c9cfee;box-shadow:0 6px 16px rgba(11,26,92,.12)}
+.cd.drag{opacity:.35}
+.cd.before{box-shadow:-6px 0 0 0 var(--red)}
+.cd.after{box-shadow:6px 0 0 0 var(--red)}
+.cd .th{aspect-ratio:16/9;background:#e6e9f7;display:flex;align-items:center;justify-content:center;font-size:2.4rem;overflow:hidden}
+.cd .th img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cd .bd{padding:8px 10px 10px}
+.cd .lv{font-size:.82rem;font-weight:800;color:#a16207}
+.cd h4{font-size:1.08rem;line-height:1.15;color:var(--navy)}
+.cd .ac{display:flex;gap:4px;margin-top:8px}
+.cd .ac button{flex:1;height:32px;border-radius:9px;background:#f1f3fb;font-size:.95rem;font-weight:800;color:var(--navy)}
+.cd .ac button:hover{background:#e3e7f7}
+.cd .ac button.del:hover{background:#fee2e2}
+.cd .grip{position:absolute;top:6px;left:6px;background:rgba(11,26,92,.75);color:#fff;border-radius:8px;padding:0 7px;font-size:.85rem;font-weight:800}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,14,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.show{display:flex}
+.md{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:22px;padding:20px 22px}
+.md h3{font-size:1.6rem;color:var(--navy);margin-bottom:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:flex;flex-direction:column;gap:3px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:800;color:var(--navy);font-size:.98rem}
+.f input,.f select,.f textarea{font-family:inherit;font-size:1.02rem;font-weight:600;padding:7px 10px;border-radius:10px;border:2px solid #d5daf0}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.f small{color:var(--mute);font-weight:600}
+.mact{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.save{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 #dfe3f5;border:3px solid var(--green)}
+.save h3{color:var(--green);font-size:1.4rem;margin-bottom:6px}
+.save ol{padding-left:22px;font-weight:600;font-size:1.05rem;line-height:1.6}
+.kbd{display:inline-block;background:#1f883d;color:#fff;border-radius:6px;padding:0 8px;font-size:.92rem;font-weight:700}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:800;padding:10px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60;display:none}
+@media(max-width:700px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🧩 Oyunları Düzenle</h1><p>Kartları sürükleyip bırakın, bölüm adlarını değiştirin, sonra yeni sayfayı indirip GitHub’a yükleyin.</p></div>
+  <div class="hb">
+    <span class="dirty" id="dirty">● Kaydedilmemiş değişiklik var</span>
+    <button class="btn light" id="undoBtn" disabled>↩️ Geri al</button>
+    <button class="btn navy" id="addSec">➕ Yeni bölüm</button>
+    <button class="btn green" id="dlBtn" disabled>💾 Yeni index.html’yi indir</button>
+    <a class="btn light" href="index.html">← Site</a>
+  </div>
+</header>
+<main>
+  <div id="loadBox" class="load">
+    <h2 style="color:var(--navy)">Oyun listesi yükleniyor…</h2>
+    <p class="hint" id="loadMsg" style="color:var(--mute);font-weight:600;margin-top:6px"></p>
+    <label class="drop" id="dropIdx" style="display:none"><input type="file" id="fIdx" accept=".html"><div style="font-size:2.2rem">📄</div>Sitenizin <b>index.html</b> dosyasını buraya sürükleyin ya da tıklayıp seçin</label>
+  </div>
+  <div id="editor" style="display:none">
+    <div class="help">
+      🖱️ <b>Taşımak için:</b> Bir kartı tutup başka bir yere ya da başka bir bölüme sürükleyin. Kırmızı çizgi, kartın bırakılacağı yeri gösterir.
+      Kartın altındaki <b>◀ ▶</b> düğmeleriyle de bir adım kaydırabilirsiniz.<br>
+      ✏️ <b>Bölüm adı, alt başlığı ve simgesi</b> için üstteki yazılara tıklayıp değiştirin. Bölümleri <b>▲ ▼</b> ile yukarı-aşağı taşıyın.<br>
+      💾 Bitince sağ üstteki <b>Yeni index.html’yi indir</b> düğmesine basın ve sayfanın en altındaki adımları izleyin.
+    </div>
+    <div id="secs"></div>
+    <div class="save" id="saveBox">
+      <h3>💾 Değişiklikleri siteye kaydetmek için</h3>
+      <ol>
+        <li>Sağ üstteki <b>💾 Yeni index.html’yi indir</b> düğmesine basın.</li>
+        <li><a id="upLink" target="_blank" rel="noopener">GitHub yükleme sayfasını açın</a>, indirdiğiniz <b>index.html</b> dosyasını sayfaya sürükleyin.</li>
+        <li>En alttaki <span class="kbd">Commit changes</span> düğmesine basın. 1-2 dakika sonra site yeni düzenle açılır.</li>
+      </ol>
+      <p style="margin-top:8px;color:var(--mute);font-weight:600">Not: Bir oyunu buradan silmek, sadece sitedeki kartını kaldırır. Oyun dosyası GitHub’da kalır.</p>
+    </div>
+  </div>
+</main>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ACCT="cagfenoyun", REPO="cagfenoyun.github.io";
+$("upLink").href=`https://github.com/${ACCT}/${REPO}/upload/main`;
+const HOLD="__bolumsuz";
+let SRC="", SITE={}, BOL=[], OY=[], hist=[], dirty=false, dragI=null;
+
+/* ---------- index.html okuma / yazma ---------- */
+const M1="/*VERI_BASLANGIC*/", M2="/*VERI_BITIS*/";
+function parse(text){
+  const a=text.indexOf(M1), b=text.indexOf(M2);
+  if(a<0||b<0) throw new Error("Bu index.html eski sürüm. Önce yeni index.html’yi GitHub’a yükleyin.");
+  const block=text.slice(a+M1.length,b);
+  const r=new Function(block+"\n;return {SITE,BOLUMLER,OYUNLAR};")();
+  return r;
+}
+const J=v=>JSON.stringify(v??"");
+const KEYS=["bolum","sinif","ders","konu","ad","dosya","ikon","aciklama","tur","gorsel","tarih"];
+function obj(o,keys){return "{"+keys.map(k=>`${k}:${k==="sinif"?(+o[k]||0):J(o[k])}`).join(", ")+"}";}
+function serialize(){
+  return "\nconst SITE = "+obj(SITE,["ad","altBaslik","hazirlayan"])+";\n\nconst BOLUMLER = [\n"+BOL.map(b=>"  "+obj(b,["id","baslik","alt","ikon"])+",\n").join("")+"];\n\nconst OYUNLAR = [\n"+OY.map(o=>"  "+obj(o,KEYS)+",\n").join("")+"];\n";
+}
+function build(){ const a=SRC.indexOf(M1), b=SRC.indexOf(M2); return SRC.slice(0,a+M1.length)+serialize()+SRC.slice(b); }
+function start(text){
+  try{ const r=parse(text); SRC=text; SITE=r.SITE; BOL=r.BOLUMLER.map(b=>({...b})); OY=r.OYUNLAR.map(o=>({...o})); }
+  catch(e){ $("loadMsg").innerHTML="⚠️ "+esc(e.message); $("dropIdx").style.display="block"; return; }
+  $("loadBox").style.display="none"; $("editor").style.display=""; $("dlBtn").disabled=false; render();
+}
+fetch("index.html",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text();}).then(start).catch(()=>{
+  $("loadMsg").textContent="Sayfa bilgisayardan açıldığı için liste otomatik okunamadı.";
+  $("dropIdx").style.display="block";
+});
+const dz=$("dropIdx");
+dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("over");});
+dz.addEventListener("dragleave",()=>dz.classList.remove("over"));
+dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("over");const f=e.dataTransfer.files[0];if(f)f.text().then(start);});
+$("fIdx").addEventListener("change",e=>{const f=e.target.files[0];if(f)f.text().then(start);});
+
+/* ---------- değişiklik / geri alma ---------- */
+function snap(){ hist.push(JSON.stringify({BOL,OY})); if(hist.length>60)hist.shift(); $("undoBtn").disabled=false; }
+function changed(){ dirty=true; $("dirty").classList.add("on"); render(); }
+$("undoBtn").onclick=()=>{ if(!hist.length)return; const s=JSON.parse(hist.pop()); BOL=s.BOL; OY=s.OY; $("undoBtn").disabled=!hist.length; changed(); toast("↩️ Geri alındı"); };
+window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; }});
+function toast(t){ const el=$("toast"); el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",1800); }
+
+/* ---------- çizim ---------- */
+const sinifAd=v=>+v===0?"Okul geneli":v+". sınıf";
+const secOf=o=>BOL.find(b=>b.id===o.bolum)?o.bolum:HOLD;
+function render(){
+  const list=[...BOL]; if(OY.some(o=>secOf(o)===HOLD)) list.push({id:HOLD,baslik:"Bölüme konmamış oyunlar",alt:"Bu kartları bir bölüme sürükleyin (sitede “Diğer Oyunlar” olarak görünür)",ikon:"📦"});
+  $("secs").innerHTML=list.map((b,bi)=>{
+    const items=OY.map((o,i)=>({o,i})).filter(x=>secOf(x.o)===b.id);
+    const hold=b.id===HOLD;
+    return `<div class="sec${hold?" hold":""}" data-sec="${esc(b.id)}">
+      <div class="sh">
+        ${hold?`<div style="font-size:1.8rem">📦</div><div style="flex:1"><div style="font-size:1.3rem;font-weight:800;color:#8a5a00">${esc(b.baslik)}</div><div style="color:#8a6a2a;font-weight:600">${esc(b.alt)}</div></div>`:
+        `<input class="ik" data-f="ikon" data-b="${bi}" value="${esc(b.ikon)}" maxlength="4" title="Simge">
+        <input class="tt" data-f="baslik" data-b="${bi}" value="${esc(b.baslik)}" placeholder="Bölüm adı">
+        <input class="st" data-f="alt" data-b="${bi}" value="${esc(b.alt)}" placeholder="Alt başlık (isteğe bağlı)">`}
+        <span class="cnt">${items.length} oyun</span>
+        ${hold?"":`<div class="sb"><button class="ib" data-up="${bi}" ${bi===0?"disabled":""} title="Yukarı taşı">▲</button><button class="ib" data-dn="${bi}" ${bi===BOL.length-1?"disabled":""} title="Aşağı taşı">▼</button><button class="ib del" data-delsec="${bi}" title="Bölümü sil">🗑</button></div>`}
+      </div>
+      <div class="grid" data-grid="${esc(b.id)}">${items.length?items.map(({o,i})=>cardHTML(o,i)).join(""):`<div class="empty">Boş bölüm: buraya kart sürükleyin</div>`}</div>
+    </div>`;
+  }).join("");
+  bind();
+}
+function cardHTML(o,i){
+  return `<div class="cd" draggable="true" data-i="${i}"><span class="grip">⠿ taşı</span>
+    <div class="th">${o.gorsel?`<img src="${esc(o.gorsel)}" alt="" onerror="this.replaceWith(document.createTextNode('${esc(o.ikon||"🎮")}'))">`:esc(o.ikon||"🎮")}</div>
+    <div class="bd"><div class="lv">${esc(sinifAd(o.sinif))} · ${esc(o.ders||"")}</div><h4>${esc(o.ikon||"")} ${esc(o.ad)}</h4>
+    <div class="ac"><button data-mv="-1" data-i="${i}" title="Sola">◀</button><button data-ed="${i}" title="Düzenle">✏️</button><button class="del" data-del="${i}" title="Siteden kaldır">🗑</button><button data-mv="1" data-i="${i}" title="Sağa">▶</button></div></div></div>`;
+}
+function bind(){
+  // bölüm başlıkları
+  document.querySelectorAll(".sh input").forEach(inp=>{
+    inp.addEventListener("focus",()=>{inp._v=inp.value;});
+    inp.addEventListener("change",()=>{ const b=BOL[+inp.dataset.b]; if(inp.value===inp._v)return; snap(); b[inp.dataset.f]=inp.value.trim(); dirty=true; $("dirty").classList.add("on"); });
+  });
+  document.querySelectorAll("[data-up]").forEach(x=>x.onclick=()=>{const i=+x.dataset.up;snap();[BOL[i-1],BOL[i]]=[BOL[i],BOL[i-1]];changed();});
+  document.querySelectorAll("[data-dn]").forEach(x=>x.onclick=()=>{const i=+x.dataset.dn;snap();[BOL[i+1],BOL[i]]=[BOL[i],BOL[i+1]];changed();});
+  document.querySelectorAll("[data-delsec]").forEach(x=>x.onclick=()=>{
+    const i=+x.dataset.delsec, b=BOL[i], n=OY.filter(o=>o.bolum===b.id).length;
+    if(!confirm(n?`“${b.baslik}” bölümü silinsin mi? İçindeki ${n} oyun “Bölüme konmamış oyunlar” alanına taşınır, silinmez.`:`“${b.baslik}” bölümü silinsin mi?`))return;
+    snap(); BOL.splice(i,1); changed();
+  });
+  // kart düğmeleri
+  document.querySelectorAll("[data-mv]").forEach(x=>x.onclick=e=>{e.stopPropagation();moveStep(+x.dataset.i,+x.dataset.mv);});
+  document.querySelectorAll("[data-ed]").forEach(x=>x.onclick=e=>{e.stopPropagation();edit(+x.dataset.ed);});
+  document.querySelectorAll("[data-del]").forEach(x=>x.onclick=e=>{e.stopPropagation();const o=OY[+x.dataset.del];if(confirm(`“${o.ad}” siteden kaldırılsın mı?\n(Oyun dosyası GitHub’da kalır.)`)){snap();OY.splice(+x.dataset.del,1);changed();}});
+  // sürükle-bırak
+  document.querySelectorAll(".cd").forEach(c=>{
+    c.addEventListener("dragstart",e=>{dragI=+c.dataset.i;c.classList.add("drag");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(dragI));});
+    c.addEventListener("dragend",()=>{dragI=null;clearMarks();});
+    c.addEventListener("dragover",e=>{ if(dragI===null)return; e.preventDefault(); e.stopPropagation(); clearMarks(); const r=c.getBoundingClientRect(); c.classList.add(e.clientX<r.left+r.width/2?"before":"after"); });
+    c.addEventListener("drop",e=>{ if(dragI===null)return; e.preventDefault(); e.stopPropagation(); const r=c.getBoundingClientRect(); dropAt(+c.dataset.i, e.clientX<r.left+r.width/2?"before":"after", c.closest(".grid").dataset.grid); });
+  });
+  document.querySelectorAll(".grid").forEach(g=>{
+    g.addEventListener("dragover",e=>{ if(dragI===null)return; e.preventDefault(); clearMarks(); g.classList.add("over"); });
+    g.addEventListener("dragleave",e=>{ if(!g.contains(e.relatedTarget)) g.classList.remove("over"); });
+    g.addEventListener("drop",e=>{ if(dragI===null)return; e.preventDefault(); dropAt(null,"end",g.dataset.grid); });
+  });
+}
+function clearMarks(){document.querySelectorAll(".before,.after,.grid.over").forEach(x=>x.classList.remove("before","after","over"));}
+function dropAt(targetI,pos,sec){
+  const from=dragI; dragI=null; clearMarks();
+  if(targetI===from) return;
+  snap();
+  const item=OY[from]; item.bolum = sec===HOLD ? "" : sec;
+  const target = targetI===null ? null : OY[targetI];
+  OY.splice(from,1);
+  if(target){ let idx=OY.indexOf(target); if(pos==="after")idx++; OY.splice(idx,0,item); }
+  else { // bölümün sonuna: o bölümdeki son oyunun arkasına, yoksa listenin sonuna
+    let last=-1; OY.forEach((o,k)=>{ if(secOf(o)===sec) last=k; });
+    OY.splice(last>=0?last+1:OY.length,0,item);
+  }
+  changed(); toast("✅ Taşındı");
+}
+function moveStep(i,d){
+  const sec=secOf(OY[i]); const idxs=OY.map((o,k)=>secOf(o)===sec?k:-1).filter(k=>k>=0);
+  const p=idxs.indexOf(i), q=p+d; if(q<0||q>=idxs.length)return;
+  snap(); const j=idxs[q]; [OY[i],OY[j]]=[OY[j],OY[i]]; changed();
+}
+$("addSec").onclick=()=>{
+  const ad=prompt("Yeni bölümün adı:","Yeni Bölüm"); if(!ad)return;
+  snap(); let id="b"+Date.now().toString(36); BOL.push({id,baslik:ad.trim(),alt:"",ikon:"📁"}); changed();
+  setTimeout(()=>document.querySelector(`[data-sec="${id}"]`)?.scrollIntoView({behavior:"smooth",block:"center"}),50);
+};
+
+/* ---------- kart düzenleme ---------- */
+function edit(i){
+  const o=OY[i];
+  const so=Array.from({length:12},(_,k)=>`<option value="${k+1}"${+o.sinif===k+1?" selected":""}>${k+1}. sınıf</option>`).join("")+`<option value="0"${+o.sinif===0?" selected":""}>Okul geneli</option>`;
+  const bo=BOL.map(b=>`<option value="${esc(b.id)}"${o.bolum===b.id?" selected":""}>${esc(b.ikon)} ${esc(b.baslik)}</option>`).join("")+`<option value=""${secOf(o)===HOLD?" selected":""}>📦 Bölümsüz</option>`;
+  $("md").innerHTML=`<h3>✏️ Kartı düzenle</h3><div class="fields">
+    <div class="f full"><label>Oyunun adı</label><input id="e_ad" value="${esc(o.ad)}"></div>
+    <div class="f"><label>Bölüm</label><select id="e_bolum">${bo}</select></div>
+    <div class="f"><label>Sınıf</label><select id="e_sinif">${so}</select></div>
+    <div class="f"><label>Ders</label><input id="e_ders" value="${esc(o.ders)}"></div>
+    <div class="f"><label>Konu</label><input id="e_konu" value="${esc(o.konu)}"></div>
+    <div class="f"><label>Simge</label><input id="e_ikon" value="${esc(o.ikon)}" maxlength="4"></div>
+    <div class="f"><label>Nasıl oynanır?</label><input id="e_tur" value="${esc(o.tur)}"></div>
+    <div class="f full"><label>Kısa açıklama</label><textarea id="e_aciklama" rows="2">${esc(o.aciklama)}</textarea></div>
+    <div class="f full"><label>Oyun dosyası ya da adresi</label><input id="e_dosya" value="${esc(o.dosya)}"><small>Aynı depodaki dosya adı (örn. oyun.html) ya da tam adres (https://…)</small></div>
+    <div class="f"><label>Kapak görseli</label><input id="e_gorsel" value="${esc(o.gorsel)}"><small>Dosya adı; boş bırakılırsa simge görünür</small></div>
+    <div class="f"><label>Eklenme tarihi</label><input id="e_tarih" type="date" value="${esc(o.tarih)}"><small>Son 14 günse kartta “YENİ” yazar</small></div>
+  </div><div class="mact"><button class="btn light" id="e_c">Vazgeç</button><button class="btn green" id="e_s">✔ Kaydet</button></div>`;
+  $("ov").classList.add("show");
+  $("e_c").onclick=()=>$("ov").classList.remove("show");
+  $("e_s").onclick=()=>{
+    snap(); ["ad","ders","konu","ikon","tur","aciklama","dosya","gorsel","tarih","bolum"].forEach(k=>o[k]=$("e_"+k).value.trim()); o.sinif=+$("e_sinif").value;
+    $("ov").classList.remove("show"); changed(); toast("✅ Kart güncellendi");
+  };
+}
+
+/* ---------- indir ---------- */
+$("dlBtn").onclick=()=>{
+  if(BOL.some(b=>!b.baslik)){ alert("Adı boş olan bir bölüm var. Lütfen bölüm adını yazın."); return; }
+  const blob=new Blob([build()],{type:"text/html"}), a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="index.html"; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+  dirty=false; $("dirty").classList.remove("on"); toast("💾 index.html indirildi. Şimdi GitHub’a yükleyin.");
+  $("saveBox").scrollIntoView({behavior:"smooth"});
+};
+</script>
+</body>
+</html>

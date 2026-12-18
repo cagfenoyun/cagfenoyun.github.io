@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Çağfen Oyun Dünyası</title>
-<meta name="description" content="Çağfen Koleji eğitsel oyunları: 4. sınıf Sosyal Bilgiler Millî Mücadele oyunları, Kim Milyoner Olmak İster, harita, bulmaca, çarkıfelek ve hafıza kartları. Hazırlayan: Ekrem KUŞÇU.">
-<meta name="keywords" content="Çağfen Koleji, Çağfen oyun, eğitsel oyunlar, Sosyal Bilgiler oyunları, 4. sınıf Millî Mücadele oyunu, Kurtuluş Savaşı oyunu, Kim Milyoner Olmak İster Sosyal Bilgiler, Ekrem Kuşçu">
+<meta name="description" content="Çağfen Koleji eğitsel oyunları: Sosyal Bilgiler Millî Mücadele oyunları, Kim Milyoner Olmak İster, Türk tarihi oyunları ve bilgi yarışmaları. Hazırlayan: Ekrem KUŞÇU.">
+<meta name="keywords" content="Çağfen Koleji, Çağfen oyun, eğitsel oyunlar, Sosyal Bilgiler oyunları, 4. sınıf Millî Mücadele oyunu, Kurtuluş Savaşı oyunu, Kim Milyoner Olmak İster Sosyal Bilgiler, Türk tarihi oyunu, bilgi yarışması, Ekrem Kuşçu">
 <meta name="author" content="Ekrem KUŞÇU">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://cagfenoyun.github.io/">
@@ -25,62 +25,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <script>
 /* ╔══════════════════════════════════════════════════════════════════════╗
-   ║  YENİ OYUN EKLEMEK İÇİN SADECE BU BÖLÜMÜ DEĞİŞTİRİN                 ║
+   ║  OYUNLARIN LİSTESİ VE BÖLÜMLER                                       ║
    ║                                                                      ║
-   ║  1) Oyun dosyasını (örn. yeni-oyun.html) GitHub'da bu dosyanın       ║
-   ║     yanına yükleyin.                                                 ║
-   ║  2) Aşağıdaki listeye bir satır daha ekleyin (en kolayı: bir satırı  ║
-   ║     kopyalayıp yapıştırın, sonra yazıları değiştirin).               ║
-   ║     Satırların sonundaki virgülü unutmayın!                          ║
+   ║  En kolay yol: kod yazmadan düzenlemek için sitenin altındaki        ║
+   ║    ⚙️ Öğretmen → “Oyunları düzenle” (duzenle.html)                  ║
+   ║    ⚙️ Öğretmen → “Oyun ekle”      (oyun-ekle.html)                  ║
+   ║  sayfalarını kullanın. Bu sayfalar yeni index.html’yi sizin için     ║
+   ║  hazırlar.                                                           ║
    ║                                                                      ║
-   ║  sinif   : 4, 5, 6 ... (0 yazarsanız "Okul Geneli" bölümüne girer)   ║
-   ║  ders    : "Sosyal Bilgiler", "Matematik", "Fen Bilimleri" ...       ║
-   ║  konu    : "Millî Mücadele" gibi (aynı konudakiler bir arada durur)  ║
-   ║  ad      : kartta görünen oyun adı                                   ║
-   ║  dosya   : yüklediğiniz dosyanın adı (ya da tam internet adresi)     ║
-   ║  ikon    : bir emoji                                                 ║
-   ║  aciklama: kısa bir cümle                                            ║
-   ║  tur     : "Takımlı", "Tek kişi", "Sınıfça" ...                      ║
-   ║  gorsel  : kapak resminin dosya adı (yoksa "" bırakın, ikon görünür) ║
-   ║  tarih   : eklendiği gün "YYYY-AA-GG" (14 gün boyunca YENİ yazar)    ║
-   ║                                                                      ║
-   ║  KOLAY YOL: oyun-ekle.html sayfası bu satırı sizin için hazırlar!   ║
+   ║  Elle düzenlemek isterseniz:                                         ║
+   ║   • BOLUMLER: sitedeki bölümler, yukarıdan aşağıya bu sırayla.       ║
+   ║   • OYUNLAR: her oyunun “bolum” değeri, bir bölümün “id”siyle aynı   ║
+   ║     olmalı. Bölüm içindeki sıra, listedeki sıradır.                  ║
+   ║   • sinif: 0 = okul geneli (tüm sınıflar)                            ║
    ╚══════════════════════════════════════════════════════════════════════╝ */
-const SITE = {
-  ad: "Çağfen Oyun Dünyası",
-  altBaslik: "Oynayarak öğreniyoruz!",
-  hazirlayan: "Ekrem KUŞÇU"
-};
+/*VERI_BASLANGIC*/
+const SITE = {ad:"Çağfen Oyun Dünyası", altBaslik:"Oynayarak öğreniyoruz!", hazirlayan:"Ekrem KUŞÇU"};
+
+const BOLUMLER = [
+  {id:"mm", baslik:"Millî Mücadele", alt:"4. Sınıf Sosyal Bilgiler", ikon:"🇹🇷"},
+  {id:"milyoner", baslik:"Kim Milyoner Olmak İster?", alt:"5, 6, 7 ve 8. sınıflar", ikon:"💰"},
+  {id:"tarih", baslik:"Türk Tarihi Oyunları", alt:"Macera ve aksiyon oyunları", ikon:"⚔️"},
+  {id:"yarisma", baslik:"Bilgi Yarışmaları", alt:"Sınıflar oda koduyla katılır", ikon:"🏆"},
+];
 
 const OYUNLAR = [
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kurtuluş Yolu Yarışı",       dosya:"milli-mucadele-kurtulus-yolu.html",        ikon:"🗺️", aciklama:"Samsun’dan Cumhuriyet’e uzanan haritada takımlar soruları bilerek ilerler.", tur:"Takımlı",           gorsel:"milli-mucadele-kurtulus-yolu-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Bulmaca Etkinlikleri",       dosya:"milli-mucadele-bulmaca-etkinlikleri.html", ikon:"🔤", aciklama:"Harf bulmaca, boşluk doldurma ve eşleştirme bir arada.",                     tur:"Tek kişi / Sınıfça", gorsel:"milli-mucadele-bulmaca-etkinlikleri-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kim Milyoner Olmak İster?",  dosya:"milyoner-4-sinif-milli-mucadele.html",     ikon:"💰", aciklama:"15 soruluk ödül merdiveni, 4 joker ve sıralama listesi.",                     tur:"Tek yarışmacı",      gorsel:"milyoner-4-sinif-milli-mucadele-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kurtuluş Şifresi",           dosya:"milli-mucadele-kurtulus-sifresi.html",     ikon:"🔐", aciklama:"Kaçış odası: 5 kilidi aç, harfleri topla, sandığın şifresini çöz.",           tur:"Sınıfça",            gorsel:"milli-mucadele-kurtulus-sifresi-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Haritada Millî Mücadele",    dosya:"milli-mucadele-harita.html",               ikon:"📍", aciklama:"Türkiye haritasında kurtuluş destanımızın geçtiği şehirleri bul.",           tur:"Tek kişi / Sınıfça", gorsel:"milli-mucadele-harita-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Çarkıfelek",                 dosya:"milli-mucadele-carkifelek.html",           ikon:"🎡", aciklama:"Çarkı çevir, harfi söyle, gizli kelimeyi bul!",                              tur:"1-4 Takım",          gorsel:"milli-mucadele-carkifelek-kapak.jpg", tarih:"2026-12-18"},
-  {sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Hafıza Kartları",            dosya:"milli-mucadele-hafiza-kartlari.html",      ikon:"🃏", aciklama:"Kartları çevir, kahramanları, tarihleri ve kavramları eşleştir.",            tur:"Tek kişi / 2 Takım", gorsel:"milli-mucadele-hafiza-kartlari-kapak.jpg", tarih:"2026-12-18"},
-  // ───── 5. sınıf ─────
-  {sinif:5, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner5/", ikon:"💰", aciklama:"Birlikte Yaşamak, Evimiz Dünya ve Ortak Mirasımız sorularıyla yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner5-kapak.jpg", tarih:"2026-12-15"},
-  {sinif:5, ders:"Sosyal Bilgiler", konu:"Ortak Mirasımız", ad:"Zamanın Muhafızı: Kılıç Ustası", dosya:"https://cagfenoyun.github.io/zaman-yolcusu/", ikon:"⚔️", aciklama:"Sümerlerden Hititlere uzanan medeniyetlerde soruları kılıcınla cevapla.", tur:"Tek kişi", gorsel:"zaman-yolcusu-kapak.jpg", tarih:""},
-  {sinif:5, ders:"Genel Kültür", konu:"Sınıflar Arası Yarışma", ad:"ÇFK Genel Kültür Yarışması", dosya:"https://cagfenoyun.github.io/genelkultur/", ikon:"🏆", aciklama:"Sınıflar 4 haneli oda koduyla katılır; 7 dersten 35 soru.", tur:"2-6 sınıf, oda kodu", gorsel:"genelkultur-kapak.jpg", tarih:""},
-  // ───── 6. sınıf ─────
-  {sinif:6, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner-6/", ikon:"💰", aciklama:"6. sınıf Sosyal Bilgiler ilk üç öğrenme alanından 15 soruluk yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner-6-kapak.jpg", tarih:"2026-12-16"},
-  // ───── 7. sınıf ─────
-  {sinif:7, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner7/", ikon:"💰", aciklama:"7. sınıf Sosyal Bilgiler, Aydınlanma Çağı’na kadar olan konulardan yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner7-kapak.jpg", tarih:"2026-12-16"},
-  // ───── 8. sınıf ─────
-  {sinif:8, ders:"T.C. İnkılap Tarihi ve Atatürkçülük", konu:"1-3. Üniteler", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner8/", ikon:"💰", aciklama:"8. sınıf İnkılap Tarihi ilk üç üniteden 15 soruluk yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner8-kapak.jpg", tarih:"2026-12-15"},
-  // ───── Okul geneli (sinif:0 = tüm sınıflar) ─────
-  {sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Bozkurt Destanı", dosya:"https://cagfenoyun.github.io/kurt/", ikon:"🐺", aciklama:"Bozkurtla Türk devletleri yolunda koş, soruları bilerek ilerle.", tur:"Tek kişi", gorsel:"kurt-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Devlet-i Ebed Müddet", dosya:"https://cagfenoyun.github.io/turk/", ikon:"🏹", aciklama:"Bir Türk devleti seç ve tarih yolculuğuna başla.", tur:"Tek kişi", gorsel:"turk-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Zaman Yolcusu: Logo Savaşı", dosya:"https://cagfenoyun.github.io/sosyal-uzay/", ikon:"🚀", aciklama:"4, 5 ya da 6. sınıf seviyesini seç; soruları vurarak uzay savaşını kazan.", tur:"Tek kişi", gorsel:"sosyal-uzay-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Fen Bilimleri", konu:"Bilgi Yarışması", ad:"Fen Bilimleri Yarışması", dosya:"https://cagfenoyun.github.io/fen-yarismasi/", ikon:"🔬", aciklama:"Öğrenciler oda koduyla katılır, canlı puan tablosunda yarışır.", tur:"Oda kodu", gorsel:"fen-yarismasi-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Matematik", konu:"Bilgi Yarışması", ad:"Matematik Bilgi Yarışması", dosya:"https://cagfenoyun.github.io/matematik-yarismasi/", ikon:"➗", aciklama:"40 soruluk yarışma; sınıflar oda koduyla takım olarak katılır.", tur:"Takımlı, oda kodu", gorsel:"matematik-yarismasi-kapak.jpg", tarih:""},
-  {sinif:0, ders:"İngilizce", konu:"Bilgi Yarışması", ad:"İngilizce Yarışması", dosya:"https://cagfenoyun.github.io/ingilizce/", ikon:"🗣️", aciklama:"Learn English, Have Fun! Sınıflar oda koduyla yarışır.", tur:"Takımlı, oda kodu", gorsel:"ingilizce-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Türkçe", konu:"Türk Dil Bayramı", ad:"Türk Dil Bayramı Bilgi Yarışması", dosya:"https://cagfenoyun.github.io/turk-dil-bayrami/", ikon:"🇹🇷", aciklama:"Dilimiz, kimliğimizdir! Sınıflar oda koduyla yarışır.", tur:"Takımlı, oda kodu", gorsel:"turk-dil-bayrami-kapak.jpg", tarih:""},
-  {sinif:0, ders:"Genel Kültür", konu:"Büyük Final", ad:"BBilgesoy Büyük Final", dosya:"https://cagfenoyun.github.io/Final/", ikon:"🏆", aciklama:"AÇK ile ÇFK karşı karşıya: kupayı kim kaldıracak?", tur:"Takımlı, oda kodu", gorsel:"final-kapak.jpg", tarih:""},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kurtuluş Yolu Yarışı", dosya:"milli-mucadele-kurtulus-yolu.html", ikon:"🗺️", aciklama:"Samsun’dan Cumhuriyet’e uzanan haritada takımlar soruları bilerek ilerler.", tur:"Takımlı", gorsel:"milli-mucadele-kurtulus-yolu-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Bulmaca Etkinlikleri", dosya:"milli-mucadele-bulmaca-etkinlikleri.html", ikon:"🔤", aciklama:"Harf bulmaca, boşluk doldurma ve eşleştirme bir arada.", tur:"Tek kişi / Sınıfça", gorsel:"milli-mucadele-bulmaca-etkinlikleri-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kim Milyoner Olmak İster?", dosya:"milyoner-4-sinif-milli-mucadele.html", ikon:"💰", aciklama:"15 soruluk ödül merdiveni, 4 joker ve sıralama listesi.", tur:"Tek yarışmacı", gorsel:"milyoner-4-sinif-milli-mucadele-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Kurtuluş Şifresi", dosya:"milli-mucadele-kurtulus-sifresi.html", ikon:"🔐", aciklama:"Kaçış odası: 5 kilidi aç, harfleri topla, sandığın şifresini çöz.", tur:"Sınıfça", gorsel:"milli-mucadele-kurtulus-sifresi-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Haritada Millî Mücadele", dosya:"milli-mucadele-harita.html", ikon:"📍", aciklama:"Türkiye haritasında kurtuluş destanımızın geçtiği şehirleri bul.", tur:"Tek kişi / Sınıfça", gorsel:"milli-mucadele-harita-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Çarkıfelek", dosya:"milli-mucadele-carkifelek.html", ikon:"🎡", aciklama:"Çarkı çevir, harfi söyle, gizli kelimeyi bul!", tur:"1-4 Takım", gorsel:"milli-mucadele-carkifelek-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"mm", sinif:4, ders:"Sosyal Bilgiler", konu:"Millî Mücadele", ad:"Hafıza Kartları", dosya:"milli-mucadele-hafiza-kartlari.html", ikon:"🃏", aciklama:"Kartları çevir, kahramanları, tarihleri ve kavramları eşleştir.", tur:"Tek kişi / 2 Takım", gorsel:"milli-mucadele-hafiza-kartlari-kapak.jpg", tarih:"2026-12-18"},
+  {bolum:"milyoner", sinif:5, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner5/", ikon:"💰", aciklama:"Birlikte Yaşamak, Evimiz Dünya ve Ortak Mirasımız sorularıyla yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner5-kapak.jpg", tarih:"2026-12-15"},
+  {bolum:"milyoner", sinif:6, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner-6/", ikon:"💰", aciklama:"6. sınıf Sosyal Bilgiler ilk üç öğrenme alanından 15 soruluk yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner-6-kapak.jpg", tarih:"2026-12-16"},
+  {bolum:"milyoner", sinif:7, ders:"Sosyal Bilgiler", konu:"1-3. Öğrenme Alanları", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner7/", ikon:"💰", aciklama:"7. sınıf Sosyal Bilgiler, Aydınlanma Çağı’na kadar olan konulardan yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner7-kapak.jpg", tarih:"2026-12-16"},
+  {bolum:"milyoner", sinif:8, ders:"T.C. İnkılap Tarihi ve Atatürkçülük", konu:"1-3. Üniteler", ad:"Kim Milyoner Olmak İster?", dosya:"https://cagfenoyun.github.io/milyoner8/", ikon:"💰", aciklama:"8. sınıf İnkılap Tarihi ilk üç üniteden 15 soruluk yarışma.", tur:"Tek yarışmacı", gorsel:"milyoner8-kapak.jpg", tarih:"2026-12-15"},
+  {bolum:"tarih", sinif:5, ders:"Sosyal Bilgiler", konu:"Ortak Mirasımız", ad:"Zamanın Muhafızı: Kılıç Ustası", dosya:"https://cagfenoyun.github.io/zaman-yolcusu/", ikon:"⚔️", aciklama:"Sümerlerden Hititlere uzanan medeniyetlerde soruları kılıcınla cevapla.", tur:"Tek kişi", gorsel:"zaman-yolcusu-kapak.jpg", tarih:""},
+  {bolum:"tarih", sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Bozkurt Destanı", dosya:"https://cagfenoyun.github.io/kurt/", ikon:"🐺", aciklama:"Bozkurtla Türk devletleri yolunda koş, soruları bilerek ilerle.", tur:"Tek kişi", gorsel:"kurt-kapak.jpg", tarih:""},
+  {bolum:"tarih", sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Devlet-i Ebed Müddet", dosya:"https://cagfenoyun.github.io/turk/", ikon:"🏹", aciklama:"Bir Türk devleti seç ve tarih yolculuğuna başla.", tur:"Tek kişi", gorsel:"turk-kapak.jpg", tarih:""},
+  {bolum:"tarih", sinif:0, ders:"Sosyal Bilgiler", konu:"Türk Tarihi Oyunları", ad:"Zaman Yolcusu: Logo Savaşı", dosya:"https://cagfenoyun.github.io/sosyal-uzay/", ikon:"🚀", aciklama:"4, 5 ya da 6. sınıf seviyesini seç; soruları vurarak uzay savaşını kazan.", tur:"Tek kişi", gorsel:"sosyal-uzay-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:5, ders:"Genel Kültür", konu:"Sınıflar Arası Yarışma", ad:"ÇFK Genel Kültür Yarışması", dosya:"https://cagfenoyun.github.io/genelkultur/", ikon:"🏆", aciklama:"Sınıflar 4 haneli oda koduyla katılır; 7 dersten 35 soru.", tur:"2-6 sınıf, oda kodu", gorsel:"genelkultur-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:0, ders:"Fen Bilimleri", konu:"Bilgi Yarışması", ad:"Fen Bilimleri Yarışması", dosya:"https://cagfenoyun.github.io/fen-yarismasi/", ikon:"🔬", aciklama:"Öğrenciler oda koduyla katılır, canlı puan tablosunda yarışır.", tur:"Oda kodu", gorsel:"fen-yarismasi-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:0, ders:"Matematik", konu:"Bilgi Yarışması", ad:"Matematik Bilgi Yarışması", dosya:"https://cagfenoyun.github.io/matematik-yarismasi/", ikon:"➗", aciklama:"40 soruluk yarışma; sınıflar oda koduyla takım olarak katılır.", tur:"Takımlı, oda kodu", gorsel:"matematik-yarismasi-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:0, ders:"İngilizce", konu:"Bilgi Yarışması", ad:"İngilizce Yarışması", dosya:"https://cagfenoyun.github.io/ingilizce/", ikon:"🗣️", aciklama:"Learn English, Have Fun! Sınıflar oda koduyla yarışır.", tur:"Takımlı, oda kodu", gorsel:"ingilizce-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:0, ders:"Türkçe", konu:"Türk Dil Bayramı", ad:"Türk Dil Bayramı Bilgi Yarışması", dosya:"https://cagfenoyun.github.io/turk-dil-bayrami/", ikon:"🇹🇷", aciklama:"Dilimiz, kimliğimizdir! Sınıflar oda koduyla yarışır.", tur:"Takımlı, oda kodu", gorsel:"turk-dil-bayrami-kapak.jpg", tarih:""},
+  {bolum:"yarisma", sinif:0, ders:"Genel Kültür", konu:"Büyük Final", ad:"BBilgesoy Büyük Final", dosya:"https://cagfenoyun.github.io/Final/", ikon:"🏆", aciklama:"AÇK ile ÇFK karşı karşıya: kupayı kim kaldıracak?", tur:"Takımlı, oda kodu", gorsel:"final-kapak.jpg", tarih:""},
 ];
-/* ═══════════════════ BURADAN AŞAĞISINI DEĞİŞTİRMENİZE GEREK YOK ═══════════════════ */
+/*VERI_BITIS*/
 </script>
 <style>
 :root{--navy:#0b1a5c;--navy2:#13268a;--gold:#ffc83d;--gold-d:#c98a00;--cream:#f7f8ff;--ink:#1c2340;--mute:#6a7396;--red:#c1121f}
@@ -96,38 +88,45 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:50px
 header h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.05;color:var(--gold);text-shadow:0 3px 0 #6b4500,0 0 30px rgba(255,200,61,.35)}
 header p{font-size:clamp(1.1rem,2.2vw,1.4rem);font-weight:600;opacity:.9}
 main{max-width:1240px;margin:-34px auto 0;padding:0 18px 30px;position:relative;z-index:2}
-.bar{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(11,26,92,.12);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(11,26,92,.12);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:#f1f3fb;border-radius:14px;padding:6px 12px}
 .search input{flex:1;border:0;background:transparent;font-family:inherit;font-size:1.15rem;font-weight:600;outline:none;padding:4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{background:#f1f3fb;border:2px solid transparent;border-radius:999px;padding:4px 14px;font-weight:800;font-size:1.02rem;color:var(--mute)}
 .chip.on{background:var(--navy);color:#fff}
 .chip:hover:not(.on){border-color:#c9cfee}
-.lbl{font-weight:800;color:var(--navy);font-size:1.02rem;margin-right:2px}
-.count{font-weight:700;color:var(--mute);margin:14px 4px 0}
-section.grp{margin-top:26px}
-.gh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.gh .badge{background:var(--gold);color:#3b2a00;border-radius:14px;padding:4px 14px;font-weight:800;font-size:1.3rem;box-shadow:0 4px 0 var(--gold-d)}
-.gh h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--navy);line-height:1.1}
-.gh h2 small{display:block;font-size:.62em;color:var(--mute);font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card{background:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 6px 0 #dfe3f5,0 10px 24px rgba(11,26,92,.08);border:3px solid transparent;transition:.15s;display:flex;flex-direction:column;position:relative}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:16px 2px 0}
+.jump a{background:#fff;border:2px solid #e3e7f7;border-radius:999px;padding:4px 14px;font-weight:800;color:var(--navy);font-size:1.02rem}
+.jump a:hover{border-color:var(--gold)}
+.jump a b{color:var(--mute);font-weight:700;margin-left:4px}
+.count{font-weight:700;color:var(--mute);margin:12px 4px 0}
+section.grp{margin-top:30px;scroll-margin-top:14px}
+.gh{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:3px solid #e3e7f7}
+.gh .gi{width:56px;height:56px;border-radius:16px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.9rem;box-shadow:0 4px 0 var(--gold-d);flex:none}
+.gh h2{font-size:clamp(1.5rem,2.8vw,2.1rem);color:var(--navy);line-height:1.05}
+.gh h2 small{display:block;font-size:.55em;color:var(--mute);font-weight:700;margin-top:2px}
+.gh .n{margin-left:auto;font-weight:800;color:var(--mute);background:#fff;border-radius:999px;padding:2px 12px;border:2px solid #e3e7f7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:20px;padding:16px 16px 14px;box-shadow:0 6px 0 #dfe3f5,0 10px 24px rgba(11,26,92,.08);border:3px solid transparent;transition:.15s;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 0 #f3d27a,0 16px 30px rgba(11,26,92,.14)}
-.card .th{margin:-18px -18px 12px;aspect-ratio:16/9;border-radius:17px 17px 0 0;overflow:hidden;background:#e6e9f7;position:relative}
+.card .th{margin:-16px -16px 10px;aspect-ratio:16/9;overflow:hidden;background:#e6e9f7;position:relative}
 .card .th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .card:hover .th img{transform:scale(1.05)}
-.card .th .mi{position:absolute;left:12px;bottom:-1px;width:52px;height:52px;border-radius:14px 14px 0 0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
-.card .ic{width:66px;height:66px;border-radius:18px;background:linear-gradient(135deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:10px;box-shadow:0 4px 0 #050d33}
-.card h3{font-size:1.35rem;line-height:1.15;color:var(--navy)}
-.card p{color:#4b5478;font-size:1.02rem;line-height:1.3;margin:6px 0 12px;flex:1}
+.card .th .mi{position:absolute;left:12px;bottom:-1px;width:48px;height:48px;border-radius:14px 14px 0 0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.card .ic{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;font-size:2.1rem;margin-bottom:10px;box-shadow:0 4px 0 #050d33}
+.card .lv{font-size:.88rem;font-weight:800;color:#a16207;letter-spacing:.2px}
+.card h3{font-size:1.3rem;line-height:1.15;color:var(--navy)}
+.card p{color:#4b5478;font-size:1rem;line-height:1.3;margin:6px 0 12px;flex:1}
 .card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card .tur{font-size:.92rem;font-weight:800;color:var(--mute);background:#f1f3fb;border-radius:999px;padding:2px 10px}
-.card .go{background:var(--red);color:#fff;font-weight:800;border-radius:12px;padding:4px 14px;font-size:1.05rem;box-shadow:0 4px 0 #7d0a12}
-.new{position:absolute;top:12px;right:12px;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.25);background:#16a34a;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 10px;animation:pulse 1.6s infinite}
+.card .tur{font-size:.9rem;font-weight:800;color:var(--mute);background:#f1f3fb;border-radius:999px;padding:2px 10px}
+.card .go{background:var(--red);color:#fff;font-weight:800;border-radius:12px;padding:4px 14px;font-size:1.05rem;box-shadow:0 4px 0 #7d0a12;white-space:nowrap}
+.new{position:absolute;top:10px;right:10px;z-index:2;background:#16a34a;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.25);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .empty{text-align:center;color:var(--mute);font-size:1.3rem;font-weight:700;padding:40px}
 footer{text-align:center;color:var(--mute);font-weight:700;padding:18px 10px 26px}
 footer b{color:var(--navy)}
+footer .adm{font-size:.85rem;opacity:.55;margin-top:4px}
+footer .adm a{margin:0 6px}
 </style>
 </head>
 <body>
@@ -140,43 +139,39 @@ footer b{color:var(--navy)}
   <div class="bar">
     <label class="search">🔎 <input id="q" placeholder="Oyun ara… (örn. milyoner, harita)"></label>
     <div class="chips" id="cSinif"></div>
-    <div class="chips" id="cDers"></div>
   </div>
+  <nav class="jump" id="jump"></nav>
   <p class="count" id="count"></p>
   <div id="list"></div>
 </main>
-<footer>Hazırlayan: <b id="hz"></b><br><a href="oyun-ekle.html" style="font-size:.85rem;opacity:.55">⚙️ Öğretmen: oyun ekle</a></footer>
+<footer>Hazırlayan: <b id="hz"></b><div class="adm">⚙️ Öğretmen: <a href="duzenle.html">Oyunları düzenle</a>·<a href="oyun-ekle.html">Oyun ekle</a></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>String(s??"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 $("siteAd").textContent=SITE.ad; $("siteAlt").textContent=SITE.altBaslik; $("hz").textContent=SITE.hazirlayan; document.title=SITE.ad;
 
-let fS="Tümü", fD="Tümü";
 const ord=v=>v===0?99:v;
+const sinifAd=v=>v===0?"Okul geneli":v+". sınıf";
 const siniflar=["Tümü",...[...new Set(OYUNLAR.map(o=>o.sinif))].sort((a,b)=>ord(a)-ord(b))];
-const dersler=["Tümü",...new Set(OYUNLAR.map(o=>o.ders))];
-function chips(id,list,get,set,fmt){
-  $(id).innerHTML=list.map(v=>`<button class="chip${get()===v?" on":""}" data-v="${esc(v)}">${esc(fmt(v))}</button>`).join("");
-  $(id).querySelectorAll(".chip").forEach(b=>b.onclick=()=>{set(list.find(v=>String(v)===b.dataset.v));draw();});
-}
+let fS="Tümü";
+const B=[...BOLUMLER]; if(OYUNLAR.some(o=>!B.find(b=>b.id===o.bolum))) B.push({id:"__diger",baslik:"Diğer Oyunlar",alt:"",ikon:"🎮"});
+const bolumOf=o=>B.find(b=>b.id===o.bolum)?o.bolum:"__diger";
 function isNew(t){ if(!t)return false; const d=(Date.now()-new Date(t+"T00:00:00").getTime())/864e5; return d>=0&&d<=14; }
+function card(o){
+  const lv=[o.sinif!==undefined?sinifAd(o.sinif):"",o.ders].filter(Boolean).join(" · ");
+  const top=o.gorsel?`<div class="th"><img src="${esc(o.gorsel)}" alt="" loading="lazy" onerror="this.remove()"><span class="mi">${esc(o.ikon||"🎮")}</span></div>`:`<div class="ic">${esc(o.ikon||"🎮")}</div>`;
+  return `<a class="card" href="${esc(o.dosya)}" target="_blank" rel="noopener">${isNew(o.tarih)?'<span class="new">YENİ</span>':""}${top}<div class="lv">${esc(lv)}</div><h3>${esc(o.ad)}</h3><p>${esc(o.aciklama)}</p><div class="meta"><span class="tur">${esc(o.tur||"")}</span><span class="go">Oyna ▶</span></div></a>`;
+}
 function draw(){
-  chips("cSinif",siniflar,()=>fS,v=>fS=v,v=>v==="Tümü"?"Tüm sınıflar":v===0?"Okul geneli":v+". sınıf");
-  chips("cDers",dersler,()=>fD,v=>fD=v,v=>v==="Tümü"?"Tüm dersler":v);
+  $("cSinif").innerHTML=siniflar.map(v=>`<button class="chip${fS===v?" on":""}" data-v="${v}">${v==="Tümü"?"Tüm sınıflar":sinifAd(v)}</button>`).join("");
+  $("cSinif").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{fS=b.dataset.v==="Tümü"?"Tümü":+b.dataset.v;draw();});
   const q=norm($("q").value.trim());
-  const L=OYUNLAR.filter(o=>(fS==="Tümü"||o.sinif===fS)&&(fD==="Tümü"||o.ders===fD)&&(!q||norm([o.ad,o.ders,o.konu,o.aciklama,o.tur].join(" ")).includes(q)));
+  const L=OYUNLAR.filter(o=>(fS==="Tümü"||o.sinif===fS)&&(!q||norm([o.ad,o.ders,o.konu,o.aciklama,o.tur,sinifAd(o.sinif)].join(" ")).includes(q)));
   $("count").textContent=`${L.length} oyun`;
-  if(!L.length){$("list").innerHTML=`<div class="empty">Aradığın oyunu bulamadık 🙁</div>`;return;}
-  const groups=new Map();
-  L.forEach(o=>{const k=o.sinif+"|"+o.ders+"|"+o.konu; if(!groups.has(k))groups.set(k,[]); groups.get(k).push(o);});
-  const keys=[...groups.keys()].sort((a,b)=>{const [sa]=a.split("|"),[sb]=b.split("|");return ord(+sa)-ord(+sb);});
-  $("list").innerHTML=keys.map(k=>{
-    const [s,d,kn]=k.split("|"), G=groups.get(k);
-    return `<section class="grp"><div class="gh"><span class="badge">${s==="0"?"Okul Geneli":esc(s)+". Sınıf"}</span><h2>${esc(d)}<small>${esc(kn)}</small></h2></div><div class="grid">${
-      G.map(o=>`<a class="card" href="${esc(o.dosya)}" target="_blank" rel="noopener">${isNew(o.tarih)?'<span class="new">YENİ</span>':""}${o.gorsel?`<div class="th"><img src="${esc(o.gorsel)}" alt="" loading="lazy" onerror="this.parentNode.outerHTML='<div class=ic>${esc(o.ikon||"🎮")}</div>'"><span class="mi">${esc(o.ikon||"🎮")}</span></div>`:`<div class="ic">${esc(o.ikon||"🎮")}</div>`}<h3>${esc(o.ad)}</h3><p>${esc(o.aciklama)}</p><div class="meta"><span class="tur">${esc(o.tur||"")}</span><span class="go">Oyna ▶</span></div></a>`).join("")
-    }</div></section>`;
-  }).join("");
+  const parts=B.map(b=>({b,items:L.filter(o=>bolumOf(o)===b.id)})).filter(x=>x.items.length);
+  $("jump").innerHTML=parts.length>1?parts.map(x=>`<a href="#b-${esc(x.b.id)}">${esc(x.b.ikon||"")} ${esc(x.b.baslik)}<b>${x.items.length}</b></a>`).join(""):"";
+  $("list").innerHTML=parts.length?parts.map(x=>`<section class="grp" id="b-${esc(x.b.id)}"><div class="gh"><div class="gi">${esc(x.b.ikon||"🎮")}</div><h2>${esc(x.b.baslik)}${x.b.alt?`<small>${esc(x.b.alt)}</small>`:""}</h2><span class="n">${x.items.length} oyun</span></div><div class="grid">${x.items.map(card).join("")}</div></section>`).join(""):`<div class="empty">Aradığın oyunu bulamadık 🙁</div>`;
 }
 $("q").addEventListener("input",draw);
 draw();
