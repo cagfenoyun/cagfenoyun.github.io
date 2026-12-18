@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oyun Ekle — Çağfen Oyun Dünyası</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a5c;--navy2:#13268a;--gold:#ffc83d;--gold-d:#c98a00;--cream:#f7f8ff;--ink:#1c2340;--mute:#6a7396;--red:#c1121f;--green:#15a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--cream);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none}
+a{color:var(--navy2)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.9rem;color:var(--gold);line-height:1}
+header p{opacity:.85;font-weight:600}
+header a{color:#fff;font-weight:700;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:12px;text-decoration:none}
+main{max-width:1200px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.step{background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 6px 0 #dfe3f5;margin-bottom:18px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:1.4rem;color:var(--navy);margin-bottom:10px}
+.step h2 .n{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#3b2a00;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;box-shadow:0 3px 0 var(--gold-d)}
+.step.done h2 .n{background:var(--green);color:#fff;box-shadow:0 3px 0 #0f7a36}
+.hint{color:var(--mute);font-weight:600;font-size:1rem}
+.drop{border:3px dashed #c9cfee;border-radius:16px;padding:18px;text-align:center;font-weight:700;color:var(--mute);cursor:pointer;transition:.15s;display:block}
+.drop:hover,.drop.over{border-color:var(--gold);background:#fffaf0;color:var(--ink)}
+.drop input{display:none}
+.drop .big{font-size:2.2rem}
+.ok{background:#dcfce7;color:#14532d;border-radius:12px;padding:8px 12px;font-weight:700;margin-top:10px}
+.warn{background:#fff4d6;color:#5a4300;border-radius:12px;padding:8px 12px;font-weight:700;margin-top:10px}
+.err{background:#fee2e2;color:#7f1d1d;border-radius:12px;padding:8px 12px;font-weight:700;margin-top:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:800;color:var(--navy)}
+.f input,.f select,.f textarea{font-family:inherit;font-size:1.08rem;font-weight:600;padding:8px 12px;border-radius:12px;border:2px solid #d5daf0;background:#fbfcff}
+.f textarea{resize:vertical;min-height:64px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold)}
+.emojis{display:flex;flex-wrap:wrap;gap:6px}
+.emojis button{width:46px;height:46px;border-radius:12px;background:#f1f3fb;font-size:1.6rem;border:2px solid transparent}
+.emojis button.on{border-color:var(--gold);background:#fff4d6}
+.btn{background:var(--red);color:#fff;font-weight:800;font-size:1.1rem;padding:8px 18px;border-radius:12px;box-shadow:0 4px 0 #7d0a12;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn.navy{background:var(--navy);box-shadow:0 4px 0 #050d33}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #0f7a36}
+.btn:disabled{opacity:.35;cursor:default}
+.code{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:12px 14px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;white-space:pre-wrap;word-break:break-all;margin:10px 0;min-height:60px}
+ol.how{padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:1.08rem;font-weight:600}
+ol.how b{color:var(--navy)}
+.kbd{display:inline-block;background:#24292f;color:#fff;border-radius:6px;padding:0 8px;font-size:.92rem;font-weight:700}
+.kbd.g{background:#1f883d}
+.side{position:sticky;top:16px}
+.side h3{color:var(--navy);margin-bottom:8px}
+/* kart önizleme: portal ile aynı */
+.card{background:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 6px 0 #dfe3f5,0 10px 24px rgba(11,26,92,.08);border:3px solid var(--gold);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card .th{margin:-18px -18px 12px;aspect-ratio:16/9;overflow:hidden;background:#e6e9f7;position:relative}
+.card .th img{width:100%;height:100%;object-fit:cover;display:block}
+.card .th .mi{position:absolute;left:12px;bottom:-1px;width:52px;height:52px;border-radius:14px 14px 0 0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.card .ic{width:66px;height:66px;border-radius:18px;background:linear-gradient(135deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:10px}
+.card h3{font-size:1.35rem;line-height:1.15;color:var(--navy);margin:0}
+.card p{color:#4b5478;font-size:1.02rem;line-height:1.3;margin:6px 0 12px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .tur{font-size:.92rem;font-weight:800;color:var(--mute);background:#f1f3fb;border-radius:999px;padding:2px 10px}
+.card .go{background:var(--red);color:#fff;font-weight:800;border-radius:12px;padding:4px 14px;font-size:1.05rem}
+.new{position:absolute;top:12px;right:12px;z-index:2;background:#16a34a;color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 10px}
+.where{margin-top:10px;font-size:.98rem;color:var(--mute);font-weight:700}
+canvas{display:none}
+@media(max-width:960px){main{grid-template-columns:1fr}.side{position:static}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>⚙️ Oyun Ekle</h1><p>Siteye yeni oyun eklemek için 4 adım. Kod yazmanız gerekmez.</p></div>
+  <a href="index.html">← Siteye dön</a>
+</header>
+<main>
+<div>
+  <!-- 1 -->
+  <section class="step" id="s1">
+    <h2><span class="n">1</span>Oyun dosyasını seçin</h2>
+    <label class="drop" id="dropH"><input type="file" id="fH" accept=".html,.htm"><div class="big">📄</div>Oyunun <b>.html</b> dosyasını buraya sürükleyin ya da tıklayıp seçin</label>
+    <div id="hMsg"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" id="s2">
+    <h2><span class="n">2</span>Kapak görseli (isteğe bağlı)</h2>
+    <p class="hint">Oyunun bir ekran görüntüsü en güzeli. Oyunu açın, <span class="kbd">Windows</span> + <span class="kbd">Shift</span> + <span class="kbd">S</span> ile ekranın bir kısmını seçin, kaydedin. Görsel otomatik olarak doğru boyuta getirilir.</p>
+    <label class="drop" id="dropI" style="margin-top:10px"><input type="file" id="fI" accept="image/*"><div class="big">🖼️</div>Görseli buraya sürükleyin ya da tıklayıp seçin<br><span class="hint">Görsel eklemezseniz kartta seçtiğiniz simge görünür.</span></label>
+    <div id="iMsg"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" id="s3">
+    <h2><span class="n">3</span>Oyunun bilgilerini yazın</h2>
+    <div class="fields">
+      <div class="f full"><label for="ad">Oyunun adı *</label><input id="ad" maxlength="40" placeholder="Örn. Osmanlı Kuruluş Yarışı"></div>
+      <div class="f"><label for="sinif">Sınıf *</label><select id="sinif"></select></div>
+      <div class="f"><label for="ders">Ders *</label><input id="ders" list="dersler" placeholder="Örn. Sosyal Bilgiler"><datalist id="dersler"><option>Sosyal Bilgiler</option><option>Matematik</option><option>Fen Bilimleri</option><option>Türkçe</option><option>İngilizce</option><option>Din Kültürü ve Ahlak Bilgisi</option><option>Hayat Bilgisi</option><option>T.C. İnkılap Tarihi ve Atatürkçülük</option><option>Genel Kültür</option></datalist></div>
+      <div class="f"><label for="konu">Konu / Ünite *</label><input id="konu" maxlength="50" placeholder="Örn. Millî Mücadele"></div>
+      <div class="f"><label for="tur">Nasıl oynanır?</label><input id="tur" list="turler" placeholder="Örn. Takımlı"><datalist id="turler"><option>Takımlı</option><option>Tek kişi</option><option>Sınıfça</option><option>Tek kişi / Sınıfça</option><option>Tek yarışmacı</option><option>1-4 Takım</option></datalist></div>
+      <div class="f full"><label for="acik">Kısa açıklama</label><textarea id="acik" maxlength="120" placeholder="Örn. Takımlar soruları bilerek haritada ilerler."></textarea></div>
+      <div class="f full"><label>Simge</label><div class="emojis" id="emojis"></div></div>
+    </div>
+    <div id="fMsg"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" id="s4">
+    <h2><span class="n">4</span>GitHub’a yükleyin</h2>
+    <p class="hint" style="margin-bottom:10px">Önce aşağıdaki dosyaları bilgisayarınıza indirin:</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" id="dls"><span class="hint">Önce 1. adımda oyun dosyasını seçin.</span></div>
+
+    <ol class="how" style="margin-top:16px">
+      <li><b>Dosyaları yükleyin:</b> <a id="upLink" target="_blank" rel="noopener">GitHub yükleme sayfasını açın</a>, indirdiğiniz dosyaları sayfaya sürükleyip bırakın, en alttaki yeşil <span class="kbd g">Commit changes</span> düğmesine basın.</li>
+      <li><b>Listeye satırı ekleyin:</b> Aşağıdaki satırı <button class="btn navy" id="copyBtn" style="padding:2px 12px;font-size:.95rem" disabled>📋 Kopyala</button>, sonra <a id="edLink" target="_blank" rel="noopener">index.html düzenleme sayfasını açın</a>.
+        <div class="code" id="line">Bilgileri doldurunca satır burada oluşacak…</div>
+        Sayfada <b><code>const OYUNLAR = [</code></b> listesini bulun. Listenin <b>en altındaki</b> <b><code>];</code></b> satırının <b>hemen üstüne</b> tıklayıp <span class="kbd">Ctrl</span> + <span class="kbd">V</span> ile yapıştırın. Sağ üstteki yeşil <span class="kbd g">Commit changes…</span> düğmesine, açılan pencerede yine <span class="kbd g">Commit changes</span> düğmesine basın.</li>
+      <li><b>Bekleyin:</b> 1-2 dakika sonra siteyi yenileyin. Oyununuz <b>YENİ</b> etiketiyle görünecek. 🎉</li>
+    </ol>
+    <p class="where">GitHub hesabı: <input id="acct" value="cagfenoyun" style="font-family:inherit;font-weight:700;border:2px solid #d5daf0;border-radius:8px;padding:0 6px;width:150px"> · depo: <input id="repo" value="cagfenoyun.github.io" style="font-family:inherit;font-weight:700;border:2px solid #d5daf0;border-radius:8px;padding:0 6px;width:200px"></p>
+  </section>
+</div>
+
+<aside class="side">
+  <h3>👀 Sitede böyle görünecek</h3>
+  <div class="card" id="prev"></div>
+  <p class="hint" style="margin-top:10px">Kart, sitede “<span id="pGroup">… · …</span>” bölümünde yer alacak.</p>
+</aside>
+</main>
+<canvas id="cv" width="640" height="360"></canvas>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const js=s=>String(s??"").replace(/\\/g,"\\\\").replace(/"/g,"\\\"").replace(/\n/g," ").trim();
+const EMO=["🎮","🗺️","📍","💰","🔐","🎡","🃏","🔤","✍️","🧩","🏆","⚔️","🏰","🛡️","📜","🕌","🌍","🧭","🔬","🧪","🌱","➗","📐","🔢","📚","🗣️","🎵","🚀","⭐","🦅"];
+let ikon="🎮", htmlFile=null, htmlName="", imgBlob=null, imgName="", imgURL="";
+const today=new Date(); const tarih=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+
+$("sinif").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===4?" selected":""}>${i+1}. sınıf</option>`).join("");
+$("emojis").innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" class="${e===ikon?"on":""}">${e}</button>`).join("");
+$("emojis").querySelectorAll("button").forEach(b=>b.onclick=()=>{ikon=b.dataset.e;$("emojis").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));update();});
+
+/* Türkçe karakterleri ve boşlukları temizleyerek güvenli dosya adı */
+function slug(s){
+  return String(s).toLocaleLowerCase("tr-TR")
+    .replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/â/g,"a").replace(/î/g,"i").replace(/û/g,"u")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "oyun";
+}
+function dropZone(zone,input,cb){
+  zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over");});
+  zone.addEventListener("dragleave",()=>zone.classList.remove("over"));
+  zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");if(e.dataTransfer.files[0])cb(e.dataTransfer.files[0]);});
+  input.addEventListener("change",()=>{if(input.files[0])cb(input.files[0]);});
+}
+dropZone($("dropH"),$("fH"),f=>{
+  if(!/\.html?$/i.test(f.name)){ $("hMsg").innerHTML=`<div class="err">Bu bir .html dosyası değil. Lütfen oyunun .html dosyasını seçin.</div>`; return; }
+  htmlFile=f; const base=f.name.replace(/\.html?$/i,""); htmlName=slug(base)+".html";
+  const changed=htmlName!==f.name;
+  $("hMsg").innerHTML=`<div class="ok">✅ ${esc(f.name)} seçildi (${(f.size/1024).toFixed(0)} KB)</div>`+
+    (changed?`<div class="warn">ℹ️ Dosya adında Türkçe harf, boşluk ya da büyük harf vardı. İnternette sorun çıkmasın diye adı <b>${esc(htmlName)}</b> olarak değiştirildi. 4. adımdaki indirme düğmesini kullanın.</div>`:"");
+  // oyunun <title> etiketinden adı öner
+  f.text().then(t=>{const m=t.match(/<title>([^<]{2,80})<\/title>/i); if(m&&!$("ad").value){ $("ad").value=m[1].split(/[|—–-]/)[0].trim().slice(0,40); update(); }});
+  $("s1").classList.add("done"); if(imgBlob) imgName=htmlName.replace(/\.html$/,"-kapak.jpg"); update();
+});
+dropZone($("dropI"),$("fI"),f=>{
+  if(!f.type.startsWith("image/")){ $("iMsg").innerHTML=`<div class="err">Bu bir resim dosyası değil.</div>`; return; }
+  const img=new Image(); img.onload=()=>{
+    const cv=$("cv"),x=cv.getContext("2d"),W=640,H=360, r=Math.max(W/img.width,H/img.height), w=img.width*r, h=img.height*r;
+    x.fillStyle="#fff"; x.fillRect(0,0,W,H); x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+    cv.toBlob(b=>{ imgBlob=b; if(imgURL)URL.revokeObjectURL(imgURL); imgURL=URL.createObjectURL(b);
+      imgName=(htmlName?htmlName.replace(/\.html$/,""):slug($("ad").value||"oyun"))+"-kapak.jpg";
+      $("iMsg").innerHTML=`<div class="ok">✅ Görsel hazırlandı (640×360, ${(b.size/1024).toFixed(0)} KB). Sağdaki önizlemede görebilirsiniz.</div>`;
+      $("s2").classList.add("done"); update(); },"image/jpeg",.85);
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+});
+["ad","sinif","ders","konu","tur","acik","acct","repo"].forEach(id=>$(id).addEventListener("input",update));
+
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+
+function update(){
+  const ad=$("ad").value.trim(), sinif=+$("sinif").value, ders=$("ders").value.trim(), konu=$("konu").value.trim(), tur=$("tur").value.trim(), acik=$("acik").value.trim();
+  if(imgBlob && htmlName) imgName=htmlName.replace(/\.html$/,"-kapak.jpg");
+  // önizleme
+  $("prev").innerHTML=`<span class="new">YENİ</span>${imgURL?`<div class="th"><img src="${imgURL}" alt=""><span class="mi">${ikon}</span></div>`:`<div class="ic">${ikon}</div>`}
+    <h3>${esc(ad||"Oyunun adı")}</h3><p>${esc(acik||"Kısa açıklama burada görünecek.")}</p><div class="meta"><span class="tur">${esc(tur||"Nasıl oynanır?")}</span><span class="go">Oyna ▶</span></div>`;
+  $("pGroup").textContent=`${sinif}. Sınıf · ${ders||"Ders"} · ${konu||"Konu"}`;
+  // eksikler
+  const miss=[]; if(!htmlFile)miss.push("oyun dosyası (1. adım)"); if(!ad)miss.push("oyunun adı"); if(!ders)miss.push("ders"); if(!konu)miss.push("konu");
+  $("fMsg").innerHTML = miss.length ? `<div class="warn">Eksik: ${miss.join(", ")}</div>` : `<div class="ok">✅ Bilgiler tamam!</div>`;
+  $("s3").classList.toggle("done",!miss.length);
+  // satır
+  if(!miss.length){
+    $("line").textContent=`  {sinif:${sinif}, ders:"${js(ders)}", konu:"${js(konu)}", ad:"${js(ad)}", dosya:"${htmlName}", ikon:"${ikon}", aciklama:"${js(acik)}", tur:"${js(tur)}", gorsel:"${imgBlob?imgName:""}", tarih:"${tarih}"},`;
+    $("copyBtn").disabled=false;
+  } else { $("line").textContent="Bilgileri doldurunca satır burada oluşacak…"; $("copyBtn").disabled=true; }
+  // indirme düğmeleri
+  const dl=[];
+  if(htmlFile) dl.push(`<button class="btn" id="dlH">⬇️ ${esc(htmlName)}</button>`);
+  if(imgBlob) dl.push(`<button class="btn navy" id="dlI">⬇️ ${esc(imgName)}</button>`);
+  $("dls").innerHTML = dl.length ? dl.join("") : `<span class="hint">Önce 1. adımda oyun dosyasını seçin.</span>`;
+  if(htmlFile) $("dlH").onclick=()=>download(htmlFile.slice(0,htmlFile.size,"text/html"),htmlName);
+  if(imgBlob) $("dlI").onclick=()=>download(imgBlob,imgName);
+  // bağlantılar
+  const acct=$("acct").value.trim()||"cagfenoyun", repo=$("repo").value.trim()||"cagfenoyun.github.io";
+  $("upLink").href=`https://github.com/${acct}/${repo}/upload/main`;
+  $("edLink").href=`https://github.com/${acct}/${repo}/edit/main/index.html`;
+  $("s4").classList.toggle("done",!miss.length);
+}
+$("copyBtn").onclick=async()=>{
+  const t=$("line").textContent;
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents($("line")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); }
+  $("copyBtn").textContent="✅ Kopyalandı"; setTimeout(()=>$("copyBtn").textContent="📋 Kopyala",1800);
+};
+update();
+</script>
+</body>
+</html>
