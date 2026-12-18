@@ -78,6 +78,14 @@ canvas{display:none}
   <!-- 1 -->
   <section class="step" id="s1">
     <h2><span class="n">1</span>Oyun dosyasını seçin</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" class="btn navy" id="mFile">📄 Dosya yükleyeceğim</button>
+      <button type="button" class="btn" id="mLink" style="background:#f1f3fb;color:#1c2340;box-shadow:0 4px 0 #d5daf0">🔗 Oyunum başka bir adreste (link)</button>
+    </div>
+    <div id="linkBox" style="display:none">
+      <div class="f"><label for="url">Oyunun adresi</label><input id="url" placeholder="Örn. https://cagfenoyun.github.io/milyoner5/"></div>
+      <p class="hint" style="margin-top:6px">GitHub’da ayrı bir depoda duran oyunlar için: deponun Settings → Pages bölümü açık olmalı. Adres <b>https://cagfenoyun.github.io/DEPO-ADI/</b> şeklindedir.</p>
+    </div>
     <label class="drop" id="dropH"><input type="file" id="fH" accept=".html,.htm"><div class="big">📄</div>Oyunun <b>.html</b> dosyasını buraya sürükleyin ya da tıklayıp seçin</label>
     <div id="hMsg"></div>
   </section>
@@ -138,7 +146,10 @@ const EMO=["🎮","🗺️","📍","💰","🔐","🎡","🃏","🔤","✍️","
 let ikon="🎮", htmlFile=null, htmlName="", imgBlob=null, imgName="", imgURL="";
 const today=new Date(); const tarih=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 
-$("sinif").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===4?" selected":""}>${i+1}. sınıf</option>`).join("");
+$("sinif").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}"${i+1===4?" selected":""}>${i+1}. sınıf</option>`).join("")+`<option value="0">Okul geneli (tüm sınıflar)</option>`;
+let mode="file";
+function setMode(m){mode=m;const f=m==="file";$("mFile").style.cssText=f?"":"background:#f1f3fb;color:#1c2340;box-shadow:0 4px 0 #d5daf0";$("mFile").className="btn"+(f?" navy":"");$("mLink").className="btn"+(f?"":" navy");$("mLink").style.cssText=f?"background:#f1f3fb;color:#1c2340;box-shadow:0 4px 0 #d5daf0":"";$("dropH").style.display=f?"":"none";$("hMsg").style.display=f?"":"none";$("linkBox").style.display=f?"none":"";update();}
+$("mFile").onclick=()=>setMode("file");$("mLink").onclick=()=>setMode("link");
 $("emojis").innerHTML=EMO.map(e=>`<button type="button" data-e="${e}" class="${e===ikon?"on":""}">${e}</button>`).join("");
 $("emojis").querySelectorAll("button").forEach(b=>b.onclick=()=>{ikon=b.dataset.e;$("emojis").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));update();});
 
@@ -162,7 +173,7 @@ dropZone($("dropH"),$("fH"),f=>{
     (changed?`<div class="warn">ℹ️ Dosya adında Türkçe harf, boşluk ya da büyük harf vardı. İnternette sorun çıkmasın diye adı <b>${esc(htmlName)}</b> olarak değiştirildi. 4. adımdaki indirme düğmesini kullanın.</div>`:"");
   // oyunun <title> etiketinden adı öner
   f.text().then(t=>{const m=t.match(/<title>([^<]{2,80})<\/title>/i); if(m&&!$("ad").value){ $("ad").value=m[1].split(/[|—–-]/)[0].trim().slice(0,40); update(); }});
-  $("s1").classList.add("done"); if(imgBlob) imgName=htmlName.replace(/\.html$/,"-kapak.jpg"); update();
+  $("s1").classList.add("done"); update();
 });
 dropZone($("dropI"),$("fI"),f=>{
   if(!f.type.startsWith("image/")){ $("iMsg").innerHTML=`<div class="err">Bu bir resim dosyası değil.</div>`; return; }
@@ -170,39 +181,42 @@ dropZone($("dropI"),$("fI"),f=>{
     const cv=$("cv"),x=cv.getContext("2d"),W=640,H=360, r=Math.max(W/img.width,H/img.height), w=img.width*r, h=img.height*r;
     x.fillStyle="#fff"; x.fillRect(0,0,W,H); x.drawImage(img,(W-w)/2,(H-h)/2,w,h);
     cv.toBlob(b=>{ imgBlob=b; if(imgURL)URL.revokeObjectURL(imgURL); imgURL=URL.createObjectURL(b);
-      imgName=(htmlName?htmlName.replace(/\.html$/,""):slug($("ad").value||"oyun"))+"-kapak.jpg";
+      
       $("iMsg").innerHTML=`<div class="ok">✅ Görsel hazırlandı (640×360, ${(b.size/1024).toFixed(0)} KB). Sağdaki önizlemede görebilirsiniz.</div>`;
       $("s2").classList.add("done"); update(); },"image/jpeg",.85);
     URL.revokeObjectURL(img.src);
   };
   img.src=URL.createObjectURL(f);
 });
-["ad","sinif","ders","konu","tur","acik","acct","repo"].forEach(id=>$(id).addEventListener("input",update));
+["ad","sinif","ders","konu","tur","acik","acct","repo","url"].forEach(id=>$(id).addEventListener("input",update));
 
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 
 function update(){
   const ad=$("ad").value.trim(), sinif=+$("sinif").value, ders=$("ders").value.trim(), konu=$("konu").value.trim(), tur=$("tur").value.trim(), acik=$("acik").value.trim();
-  if(imgBlob && htmlName) imgName=htmlName.replace(/\.html$/,"-kapak.jpg");
+  const url=$("url").value.trim(), linkOK=/^https?:\/\/\S+\.\S+/.test(url);
+  const base = mode==="link" ? slug(ad||"oyun") : (htmlName?htmlName.replace(/\.html$/,""):slug(ad||"oyun"));
+  if(imgBlob) imgName=base+"-kapak.jpg";
+  const dosya = mode==="link" ? url : htmlName;
   // önizleme
   $("prev").innerHTML=`<span class="new">YENİ</span>${imgURL?`<div class="th"><img src="${imgURL}" alt=""><span class="mi">${ikon}</span></div>`:`<div class="ic">${ikon}</div>`}
     <h3>${esc(ad||"Oyunun adı")}</h3><p>${esc(acik||"Kısa açıklama burada görünecek.")}</p><div class="meta"><span class="tur">${esc(tur||"Nasıl oynanır?")}</span><span class="go">Oyna ▶</span></div>`;
-  $("pGroup").textContent=`${sinif}. Sınıf · ${ders||"Ders"} · ${konu||"Konu"}`;
+  $("pGroup").textContent=`${sinif?sinif+". Sınıf":"Okul Geneli"} · ${ders||"Ders"} · ${konu||"Konu"}`;
   // eksikler
-  const miss=[]; if(!htmlFile)miss.push("oyun dosyası (1. adım)"); if(!ad)miss.push("oyunun adı"); if(!ders)miss.push("ders"); if(!konu)miss.push("konu");
+  const miss=[]; if(mode==="file"&&!htmlFile)miss.push("oyun dosyası (1. adım)"); if(mode==="link"&&!linkOK)miss.push("oyunun adresi (1. adım, https:// ile başlamalı)"); if(!ad)miss.push("oyunun adı"); if(!ders)miss.push("ders"); if(!konu)miss.push("konu");
   $("fMsg").innerHTML = miss.length ? `<div class="warn">Eksik: ${miss.join(", ")}</div>` : `<div class="ok">✅ Bilgiler tamam!</div>`;
   $("s3").classList.toggle("done",!miss.length);
   // satır
   if(!miss.length){
-    $("line").textContent=`  {sinif:${sinif}, ders:"${js(ders)}", konu:"${js(konu)}", ad:"${js(ad)}", dosya:"${htmlName}", ikon:"${ikon}", aciklama:"${js(acik)}", tur:"${js(tur)}", gorsel:"${imgBlob?imgName:""}", tarih:"${tarih}"},`;
+    $("line").textContent=`  {sinif:${sinif}, ders:"${js(ders)}", konu:"${js(konu)}", ad:"${js(ad)}", dosya:"${js(dosya)}", ikon:"${ikon}", aciklama:"${js(acik)}", tur:"${js(tur)}", gorsel:"${imgBlob?imgName:""}", tarih:"${tarih}"},`;
     $("copyBtn").disabled=false;
   } else { $("line").textContent="Bilgileri doldurunca satır burada oluşacak…"; $("copyBtn").disabled=true; }
   // indirme düğmeleri
   const dl=[];
-  if(htmlFile) dl.push(`<button class="btn" id="dlH">⬇️ ${esc(htmlName)}</button>`);
+  if(htmlFile&&mode==="file") dl.push(`<button class="btn" id="dlH">⬇️ ${esc(htmlName)}</button>`);
   if(imgBlob) dl.push(`<button class="btn navy" id="dlI">⬇️ ${esc(imgName)}</button>`);
-  $("dls").innerHTML = dl.length ? dl.join("") : `<span class="hint">Önce 1. adımda oyun dosyasını seçin.</span>`;
-  if(htmlFile) $("dlH").onclick=()=>download(htmlFile.slice(0,htmlFile.size,"text/html"),htmlName);
+  $("dls").innerHTML = dl.length ? dl.join("") : `<span class="hint">${mode==="link"?"Link ile eklemede dosya yüklemeniz gerekmez (görsel seçtiyseniz o burada çıkar). Doğrudan 2. maddeye geçin.":"Önce 1. adımda oyun dosyasını seçin."}</span>`;
+  if(htmlFile&&mode==="file") $("dlH").onclick=()=>download(htmlFile.slice(0,htmlFile.size,"text/html"),htmlName);
   if(imgBlob) $("dlI").onclick=()=>download(imgBlob,imgName);
   // bağlantılar
   const acct=$("acct").value.trim()||"cagfenoyun", repo=$("repo").value.trim()||"cagfenoyun.github.io";
