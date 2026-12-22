@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Altın Avı — Sosyal Bilgiler 5 | Çağfen Oyun Dünyası</title>
+<meta name="description" content="5. sınıf Sosyal Bilgiler Altın Avı oyunu: soruyu bil, sandık aç; altın kazan, rakipten çal ya da takas yap! Akıllı tahtada takımlarla oynanır. Hazırlayan: Ekrem KUŞÇU.">
+<meta name="author" content="Ekrem KUŞÇU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffc83d;--gold-d:#c98a00;--green:#16a34a;--wrong:#dc2626;--ink:#2a1a05}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse 120% 90% at 50% 0%,#7a3e12 0%,#4a230a 40%,#2a1205 80%,#160801 100%);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+.screen{display:none;position:fixed;inset:0;flex-direction:column;align-items:center;padding:12px 16px}
+.screen.active{display:flex}
+.top{position:fixed;top:10px;right:12px;display:flex;gap:8px;z-index:30}
+.tbtn{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:5px 11px;font-size:.95rem;font-weight:700;text-decoration:none;color:#fff}
+.big{background:var(--gold);color:#3b2a00;font-size:1.5rem;font-weight:800;padding:12px 34px;border-radius:18px;box-shadow:0 6px 0 var(--gold-d)}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold-d)}
+.ghost{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);font-size:1.15rem;font-weight:800;padding:9px 22px;border-radius:14px}
+#home{justify-content:center;overflow:auto}
+.card{width:min(980px,96vw);background:rgba(0,0,0,.3);border:2px solid rgba(255,200,61,.3);border-radius:26px;padding:18px 24px}
+.logo{font-size:clamp(2.6rem,6.5vw,5rem);font-weight:800;line-height:.95;color:var(--gold);text-shadow:0 5px 0 #6b4500,0 0 40px rgba(255,200,61,.5);text-align:center}
+.sub{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:700;opacity:.9;text-align:center;margin:8px 0 14px}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.teams input{width:100%;font-family:inherit;font-size:1.2rem;font-weight:800;padding:8px 10px;border-radius:14px;border:4px solid;color:#fff;text-align:center;outline:none}
+.teams input.off{opacity:.3}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0}
+.row label.l{font-weight:800;font-size:1.08rem;color:var(--gold)}
+.seg{display:inline-flex;background:rgba(0,0,0,.3);border-radius:12px;padding:3px}
+.seg button{background:transparent;padding:5px 14px;border-radius:9px;font-size:1.05rem;font-weight:700;color:#f3dfc0}
+.seg button.on{background:var(--gold);color:#3b2a00}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:1.05rem;background:rgba(0,0,0,.25);padding:8px 12px;border-radius:10px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.rules{margin-top:10px;font-size:1rem;line-height:1.45;opacity:.92;background:rgba(0,0,0,.25);border-radius:14px;padding:10px 14px}
+.sign{text-align:center;margin-top:10px;font-weight:700;opacity:.8}
+.warn{color:#ffb4b4;font-weight:800;text-align:center;min-height:1.4em}
+/* GAME */
+#game{gap:10px;padding-top:54px}
+.sbar{display:flex;gap:10px;width:100%;justify-content:center}
+.tm{flex:1;max-width:320px;border-radius:16px;padding:6px 10px;text-align:center;font-weight:800;border:4px solid transparent;position:relative;transition:transform .25s}
+.tm.turn{border-color:var(--gold);transform:translateY(4px) scale(1.04);box-shadow:0 0 26px rgba(255,200,61,.7)}
+.tm .nm{font-size:clamp(1rem,1.6vw,1.35rem);line-height:1.1}
+.tm .pt{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1}
+.tm.flash{animation:fl .8s}
+@keyframes fl{0%,100%{filter:none}50%{filter:brightness(1.8)}}
+.info{display:flex;gap:12px;align-items:center;font-weight:800;font-size:1.2rem}
+.info .who{border-radius:12px;padding:3px 16px;font-size:1.4rem}
+.chip{background:rgba(0,0,0,.35);border-radius:12px;padding:3px 12px}
+.stage{flex:1;width:min(1250px,98vw);display:flex;flex-direction:column;gap:12px;min-height:0;justify-content:center}
+.q{background:#fff6dc;color:var(--ink);border-radius:22px;padding:20px 26px;min-height:20vh;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(1.4rem,2.7vw,2.5rem);font-weight:800;line-height:1.2;box-shadow:0 8px 0 rgba(0,0,0,.35);position:relative}
+.q .ar{position:absolute;top:6px;right:14px;font-size:.9rem;color:#a16207}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;font-size:clamp(1.15rem,2.1vw,1.9rem);font-weight:800;text-align:left;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 #b59a6a;min-height:11vh}
+.opt b{background:#7a3e12;color:#fff;border-radius:10px;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.opt.ok{background:var(--green);color:#fff;box-shadow:0 6px 0 #0d5f2a}
+.opt.bad{background:var(--wrong);color:#fff;box-shadow:0 6px 0 #7f1010}
+.opt.dim{opacity:.4}
+.tline{height:12px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.tline i{display:block;height:100%;background:var(--gold);width:100%}
+.msg{text-align:center;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:800;min-height:1.4em}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:60px}
+/* CHESTS */
+.chests{display:flex;gap:4vw;justify-content:center;align-items:flex-end;margin:10px 0}
+.chest{width:clamp(150px,19vw,250px);aspect-ratio:1/1;position:relative;background:none;perspective:900px}
+.chest .in{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d}
+.chest.open .in{transform:rotateY(180deg)}
+.chest .f,.chest .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chest .f{background:linear-gradient(#a0521a,#6b3209);border:6px solid var(--gold);box-shadow:0 10px 0 #3a1a04,0 0 30px rgba(255,200,61,.35);font-size:clamp(4rem,9vw,7.5rem)}
+.chest .f span{font-size:1.5rem;font-weight:800;color:var(--gold)}
+.chest:not(.open):hover .f{transform:translateY(-8px)}
+.chest .b{transform:rotateY(180deg);background:#fff6dc;color:var(--ink);border:6px solid var(--gold);padding:10px;text-align:center}
+.chest .b .e{font-size:clamp(3rem,6vw,5rem);line-height:1}
+.chest .b .t{font-weight:800;font-size:clamp(1.1rem,1.9vw,1.6rem);line-height:1.1}
+.chest.other{opacity:.55}
+.tb{border-radius:14px;padding:10px 20px;font-weight:800;font-size:1.3rem;border:3px solid #fff}
+/* END */
+#end{justify-content:center}
+.podium{display:flex;flex-direction:column;gap:10px;width:min(700px,94vw);margin:16px 0}
+.pr{display:flex;align-items:center;gap:14px;border-radius:16px;padding:10px 18px;font-weight:800;font-size:1.6rem}
+.pr .m{font-size:2.2rem}.pr .s{margin-left:auto}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+.coin{position:fixed;font-size:2.4rem;z-index:55;pointer-events:none;transition:all .9s cubic-bezier(.5,-0.3,.6,1)}
+</style>
+</head>
+<body>
+<div class="top"><a class="tbtn" href="index.html">🏠 Oyun Dünyası</a><button class="tbtn" onclick="fs()">⛶ Tam ekran</button><button class="tbtn" id="snd" onclick="toggleSnd()">🔊</button></div>
+
+<section class="screen active" id="home">
+ <div class="card">
+  <div class="logo">🪙 Altın Avı</div>
+  <div class="sub">5. Sınıf Sosyal Bilgiler · Soruyu bil, sandığı aç, altınları topla!</div>
+  <div class="row"><label class="l">Takım sayısı:</label><div class="seg" id="sgN"><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+  <div class="teams" id="teams"></div>
+  <div class="row"><label class="l">Öğrenme alanları:</label><button class="ghost" style="font-size:.95rem;padding:3px 12px" onclick="setAll(1)">✔ Tümü</button><button class="ghost" style="font-size:.95rem;padding:3px 12px" onclick="setAll(0)">✖ Hiçbiri</button></div>
+  <div class="areas" id="areas"></div>
+  <div class="row">
+   <label class="l">Her takıma soru:</label><div class="seg" id="sgR"><button data-v="6">6</button><button data-v="8" class="on">8</button><button data-v="10">10</button><button data-v="12">12</button></div>
+   <label class="l">Süre:</label><div class="seg" id="sgT"><button data-v="0">Yok</button><button data-v="20" class="on">20 sn</button><button data-v="30">30 sn</button></div>
+  </div>
+  <div class="rules">📌 <b>Nasıl oynanır?</b> Takımlar sırayla soru cevaplar. Doğru bilen takım <b>3 sandıktan birini</b> açar. Sandıktan altın çıkabilir, altınlar <b>ikiye katlanabilir</b>, rakipten <b>altın çalınabilir</b>, hatta <b>takas</b> yapılabilir… ya da sandık boş çıkar! Sorular gittikçe zorlaşır. Son soruda en çok altını olan takım kazanır. Klavye: cevaplar için <b>1-4</b>, sandık için <b>1-3</b>.</div>
+  <div class="warn" id="warn"></div>
+  <div style="text-align:center;margin-top:6px"><button class="big" onclick="startGame()">▶ Ava Başla</button></div>
+  <div class="sign">Hazırlayan: Ekrem KUŞÇU</div>
+ </div>
+</section>
+
+<section class="screen" id="game">
+ <div class="sbar" id="sbar"></div>
+ <div class="info"><span class="who" id="who"></span><span class="chip" id="prog"></span></div>
+ <div class="stage" id="stage"></div>
+</section>
+
+<section class="screen" id="end">
+ <div class="logo" id="wtitle">🏆</div>
+ <div class="podium" id="podium"></div>
+ <div style="display:flex;gap:12px"><button class="big" onclick="startGame()">🔁 Tekrar Oyna</button><button class="ghost" onclick="show('home')">⚙️ Ayarlar</button></div>
+ <div class="sign">Hazırlayan: Ekrem KUŞÇU</div>
+</section>
+<canvas id="cf"></canvas>
+
+<script>
+const RAW=[
+// ---------- KOLAY ----------
+[1,1,"Bireyin doğduğu andan itibaren içinde yer aldığı ilk sosyal grup hangisidir?","Aile","Okul","Arkadaş grubu","Spor kulübü"],
+[1,1,"Ders dinlemek, ödevlerini yapmak ve okul kurallarına uymak hangi rolün gereğidir?","Öğrencilik","Velilik","Öğretmenlik","Okul müdürlüğü"],
+[1,1,"Köylerde bir işi karşılık beklemeden, hep birlikte yardımlaşarak yapma geleneğine ne ad verilir?","İmece","Vakıf","Pazar","Hasat"],
+[1,1,"Afet ve acil durumlarda yardım ulaştıran, kan bağışı da toplayan hilal simgeli kuruluş hangisidir?","Türk Kızılay","TEMA Vakfı","Yeşilay","Türk Hava Kurumu"],
+[1,1,"Kendimizi başkasının yerine koyarak onun duygu ve düşüncelerini anlamaya ne denir?","Empati","Önyargı","Bencillik","Kıskançlık"],
+[1,1,"Aşağıdakilerden hangisi kültürel özelliklerden biri DEĞİLDİR?","Göz rengi","Dil","Gelenek ve görenekler","Yöresel yemekler"],
+[1,1,"Kurban Bayramı'nda etin ihtiyaç sahipleriyle paylaşılması hangi değerle ilgilidir?","Yardımlaşma","Dakiklik","Bağımsızlık","Çalışkanlık"],
+[1,1,"Bir kişinin içinde bulunduğu grupta ondan beklenen davranışlara ne ad verilir?","Rol","Kural","Meslek","Gelenek"],
+[1,1,"Farklı kültürlerden insanlarla huzur içinde yaşamak için en önemli tutum hangisidir?","Farklılıklara saygı göstermek","Herkesin aynı düşünmesini istemek","Yalnızca kendi kültürünü önemsemek","Farklı olanlarla konuşmamak"],
+[1,1,"Sınıfı temsil etmesi için öğrencilerin seçimle belirlediği kişi kimdir?","Sınıf başkanı","Nöbetçi öğretmen","Okul müdürü","Rehber öğretmen"],
+[2,1,"Ana yönler kaç tanedir?","4","2","6","8"],
+[2,1,"Güneş hangi yönden doğar?","Doğu","Batı","Kuzey","Güney"],
+[2,1,"Pusulanın ibresi her zaman hangi yönü gösterir?","Kuzey","Güney","Doğu","Batı"],
+[2,1,"Aşağıdakilerden hangisi doğal çevre unsurudur?","Dağ","Köprü","Baraj","Okul"],
+[2,1,"Aşağıdakilerden hangisi beşerî (insan yapımı) çevre unsurudur?","Köprü","Göl","Orman","Akarsu"],
+[2,1,"Deprem anında yapılması gereken hayat kurtaran hareket hangisidir?","Çök - Kapan - Tutun","Asansöre binmek","Merdivenlere koşmak","Balkona çıkmak"],
+[2,1,"Türkiye'de acil durumlarda aranacak tek numara hangisidir?","112","155","110","177"],
+[2,1,"Bir yerin çevresindeki diğer yerlere göre konumuna ne ad verilir?","Göreceli konum","Yükselti","İklim","Nüfus"],
+[2,1,"Bir yerin kuş bakışı, ölçeksiz ve basitçe çizilmiş taslağına ne ad verilir?","Kroki","Harita","Fotoğraf","Maket"],
+[2,1,"Aşağıdaki ülkelerden hangisi Türkiye'nin kara komşusudur?","Bulgaristan","İtalya","Mısır","Rusya"],
+[3,1,"Geçmişten günümüze ulaşan ve gelecek nesillere aktarılması gereken değerlerin tümüne ne denir?","Kültürel miras","Doğal afet","Teknoloji","Ekonomi"],
+[3,1,"Aşağıdakilerden hangisi somut (elle tutulabilen) kültürel miras ögesidir?","Selimiye Camii","Nasreddin Hoca fıkraları","Ninniler","Bayram gelenekleri"],
+[3,1,"Aşağıdakilerden hangisi somut olmayan kültürel miras ögesidir?","Karagöz ve Hacivat gösterisi","Ayasofya","Efes Antik Kenti","Galata Kulesi"],
+[3,1,"Dicle ve Fırat nehirleri arasında kalan bölgeye ne ad verilir?","Mezopotamya","Anadolu","Trakya","Kafkasya"],
+[3,1,"Yazıyı ilk kez bulan medeniyet hangisidir?","Sümerler","Hititler","Lidyalılar","Frigler"],
+[3,1,"Parayı ilk kez kullanan Anadolu medeniyeti hangisidir?","Lidyalılar","Urartular","Hititler","Frigler"],
+[3,1,"Göbeklitepe hangi ilimizdedir?","Şanlıurfa","Konya","Çorum","Van"],
+[3,1,"Çatalhöyük hangi ilimizdedir?","Konya","Şanlıurfa","Diyarbakır","İzmir"],
+[3,1,"Tarihî eserleri koruyan ve ziyaretçilere sergileyen yerlere ne ad verilir?","Müze","Kütüphane","Stadyum","Hastane"],
+[3,1,"Sümerlerin kullandığı yazı türü hangisidir?","Çivi yazısı","Latin alfabesi","Göktürk alfabesi","Resim yazısı (hiyeroglif)"],
+// ---------- ORTA ----------
+[1,2,"Ahilik teşkilatı kimler arasında dayanışmayı ve meslek ahlakını geliştirmek için kurulmuştur?","Esnaf ve zanaatkârlar","Askerler","Denizciler","Öğrenciler"],
+[1,2,"Bir kişinin malını belirli bir hayır hizmeti için kalıcı olarak bağışlamasıyla kurulan kuruma ne denir?","Vakıf","Belediye","Banka","Şirket"],
+[1,2,"Ağaçlandırma ve erozyonla mücadele çalışmalarıyla bilinen sivil toplum kuruluşu hangisidir?","TEMA Vakfı","Yeşilay","Türk Kızılay","LÖSEV"],
+[1,2,"Sigara ve alkol gibi bağımlılıklarla mücadele eden kuruluş hangisidir?","Yeşilay","TEMA Vakfı","AFAD","Türk Hava Kurumu"],
+[1,2,"Aynı kişi evde çocuk, okulda öğrenci, takımda kaptan olabilir. Bu durum neyi gösterir?","Bir kişinin birden fazla rolü olabileceğini","Rollerin hiç değişmediğini","Herkesin tek bir rolü olduğunu","Rollerin yalnızca yetişkinlere ait olduğunu"],
+[1,2,"Fırınlarda ihtiyaç sahipleri için önceden parası ödenip bırakılan ekmek geleneğine ne denir?","Askıda ekmek","İmece","Kermes","Hasat"],
+[1,2,"Aşağıdakilerden hangisi grup içinde uyumu artıran bir davranıştır?","Görev paylaşımı yapmak","Yalnızca kendi fikrini dayatmak","Grup kurallarına uymamak","Arkadaşlarını dinlememek"],
+[1,2,"Bir kişi ya da grup hakkında, onu tanımadan olumsuz yargıya varmaya ne ad verilir?","Önyargı","Empati","Hoşgörü","Dayanışma"],
+[1,2,"Ülkemizin farklı yörelerinde farklı yemek, kıyafet ve halk oyunlarının bulunması neyi gösterir?","Kültürel zenginliği","Ekonomik sorunları","İklimin her yerde aynı olduğunu","Nüfusun azaldığını"],
+[1,2,"Okul aile birliği hangi taraflar arasındaki iş birliğini sağlar?","Okul ve veliler","Hastane ve hastalar","Belediye ve esnaf","Çiftçi ve tüccar"],
+[2,2,"Kuzey ile doğu arasındaki ara yöne ne ad verilir?","Kuzeydoğu","Güneydoğu","Kuzeybatı","Güneybatı"],
+[2,2,"Türkiye'nin kaç kara komşusu vardır?","8","6","7","10"],
+[2,2,"Türkiye'nin en uzun kara sınırı hangi ülkeyledir?","Suriye","İran","Irak","Gürcistan"],
+[2,2,"Türkiye ile Gürcistan arasındaki Sarp Sınır Kapısı hangi ilimizdedir?","Artvin","Kars","Ardahan","Rize"],
+[2,2,"Kapıkule Sınır Kapısı Türkiye'yi hangi ülkeye bağlar?","Bulgaristan","Yunanistan","Gürcistan","İran"],
+[2,2,"Eğimli yamaçlarda toprak ve kaya kütlelerinin aşağı doğru kaymasıyla oluşan afet hangisidir?","Heyelan","Çığ","Sel","Kuraklık"],
+[2,2,"Karlı ve eğimli dağ yamaçlarında büyük kar kütlelerinin kaymasıyla oluşan afet hangisidir?","Çığ","Heyelan","Deprem","Sel"],
+[2,2,"Afet ve Acil Durum Yönetimi Başkanlığının kısa adı nedir?","AFAD","TEMA","LÖSEV","TÜBİTAK"],
+[2,2,"İçinde su, el feneri, düdük ve ilk yardım malzemesi bulunan, afetlere karşı hazır tutulan çantaya ne denir?","Afet ve acil durum çantası","Okul çantası","Spor çantası","Seyahat çantası"],
+[2,2,"Bir şehirde tarım arazilerinin zamanla konut alanlarına dönüşmesinin temel nedeni nedir?","Nüfusun artması","Depremler","Yağışın artması","Güneşin konumu"],
+[3,2,"Hititlerin başkenti hangisidir?","Hattuşa","Gordion","Sardes","Tuşpa"],
+[3,2,"Friglerin başkenti Gordion hangi ilimizin sınırları içindedir?","Ankara","Manisa","Van","Çorum"],
+[3,2,"Lidyalıların başkenti hangisidir?","Sardes","Hattuşa","Gordion","Tuşpa"],
+[3,2,"Urartuların başkenti Tuşpa günümüzde hangi ilimizdedir?","Van","Erzurum","Kars","Malatya"],
+[3,2,"Hammurabi Kanunları hangi medeniyete aittir?","Babil","Hitit","Frig","Lidya"],
+[3,2,"Sümerlerin tapınak, gözlem yeri ve ambar olarak kullandığı çok katlı yapılara ne ad verilir?","Ziggurat","Piramit","Amfitiyatro","Kervansaray"],
+[3,2,"Asurlu tüccarların ticaret yaptığı ve yazının Anadolu'ya ulaştığı Kültepe hangi ilimizdedir?","Kayseri","Konya","Ankara","Mardin"],
+[3,2,"Çatalhöyük'te evlere genellikle nereden girilirdi?","Damdaki açıklıklardan","Büyük kapılardan","Yer altı tünellerinden","Bahçe kapılarından"],
+[3,2,"Hititler ile Mısırlılar arasında imzalanan, bilinen ilk yazılı antlaşma hangisidir?","Kadeş Antlaşması","Lozan Antlaşması","Sevr Antlaşması","Karlofça Antlaşması"],
+[3,2,"Göbeklitepe'yi dünyada önemli kılan özellik nedir?","Bilinen en eski tapınak alanlarından biri olması","İlk paranın basıldığı yer olması","Hititlerin başkenti olması","Bir Osmanlı sarayı olması"],
+[3,2,"Efsanelere konu olan Kral Midas hangi medeniyetin kralıdır?","Frigler","Lidyalılar","Hititler","Urartular"],
+// ---------- ZOR ----------
+[1,3,"Ahilik teşkilatının kurucusu olarak kabul edilen kişi kimdir?","Ahi Evran","Hacı Bektaş-ı Veli","Yunus Emre","Mevlana"],
+[1,3,"Ahi Evran'ın türbesinin bulunduğu ve Ahilik kültürünün merkezi olarak bilinen il hangisidir?","Kırşehir","Konya","Bursa","Sivas"],
+[1,3,"Osmanlı döneminde vakıflar tarafından yoksullara ücretsiz yemek dağıtılan yapılara ne ad verilirdi?","İmaret","Kervansaray","Bedesten","Hamam"],
+[1,3,"Maddi imkânı olmayan, anne ya da babasını kaybetmiş çocukların eğitimi için temelleri 1863'te atılan kurum hangisidir?","Darüşşafaka","Enderun","Darülfünun","Mekteb-i Harbiye"],
+[1,3,"Lösemili çocuklara ve ailelerine destek olan sivil toplum kuruluşu hangisidir?","LÖSEV","TEMA Vakfı","Yeşilay","AFAD"],
+[1,3,"Aşağıdakilerden hangisi rollerin zamanla değişebileceğine örnektir?","Bir öğrencinin ileride öğretmen olması","Her sabah kahvaltı yapmak","Hafta sonu ders çalışmak","Okula servisle gitmek"],
+[1,3,"Aile içinde 'abla' rolüne en uygun sorumluluk hangisidir?","Küçük kardeşine ödevlerinde yardım etmek","Evin kirasını ödemek","Okulu yönetmek","Trafik kurallarını belirlemek"],
+[1,3,"1925'te Atatürk'ün önderliğinde kurulan Türk Hava Kurumu'nun temel amacı nedir?","Türk havacılığını geliştirmek","Ağaçlandırma yapmak","Bağımlılıkla mücadele etmek","Kan bağışı toplamak"],
+[1,3,"Nevruz ve Hıdrellez gibi kutlamaların farklı topluluklarca birlikte yaşatılması neye katkı sağlar?","Ortak kültürün ve birlik duygusunun güçlenmesine","Kültürel farklılıkların yok olmasına","Toplumda ayrışmanın artmasına","Geleneklerin unutulmasına"],
+[1,3,"Grup içinde çıkan bir anlaşmazlıkta en doğru davranış hangisidir?","Karşı tarafı dinleyip ortak bir çözüm aramak","Sesini yükselterek haklı çıkmaya çalışmak","Hemen gruptan ayrılmak","Arkadaşlarına küsmek"],
+[2,3,"Türkiye'nin en kısa kara sınırı hangi ülkeyledir?","Azerbaycan (Nahçıvan)","Ermenistan","Gürcistan","Bulgaristan"],
+[2,3,"Türkiye ile Irak arasındaki Habur Sınır Kapısı hangi ilimizdedir?","Şırnak","Hakkari","Mardin","Siirt"],
+[2,3,"Ağrı'daki Gürbulak Sınır Kapısı Türkiye'yi hangi ülkeye bağlar?","İran","Irak","Ermenistan","Gürcistan"],
+[2,3,"Aşağıdaki illerimizden hangisi hem Yunanistan hem de Bulgaristan ile sınır komşusudur?","Edirne","Kırklareli","Tekirdağ","Çanakkale"],
+[2,3,"Iğdır ilimiz aşağıdaki ülkelerden hangisiyle sınır komşusu DEĞİLDİR?","Gürcistan","Ermenistan","İran","Azerbaycan (Nahçıvan)"],
+[2,3,"Türkiye'de depremlerin sık yaşanmasının temel nedeni nedir?","Fay hatları üzerinde, deprem kuşağında bulunması","Üç tarafının denizlerle çevrili olması","Yağış miktarının fazla olması","Ormanlarının çok olması"],
+[2,3,"Türkiye'de heyelanın en sık görüldüğü bölge hangisidir?","Karadeniz Bölgesi","İç Anadolu Bölgesi","Ege Bölgesi","Güneydoğu Anadolu Bölgesi"],
+[2,3,"Yağışın uzun süre az olması nedeniyle su kaynaklarının yetersiz kalmasıyla oluşan afet hangisidir?","Kuraklık","Sel","Çığ","Heyelan"],
+[2,3,"Gece gökyüzünde Kutup Yıldızı bize hangi yönü gösterir?","Kuzey","Güney","Doğu","Batı"],
+[2,3,"Türkiye'de öğle vakti gölgemiz en kısa olduğunda hangi yönü gösterir?","Kuzey","Güney","Doğu","Batı"],
+[3,3,"Tarlada çalışan öküzü öldürmenin ve tarım aletlerine zarar vermenin cezasının ölüm olduğu Anadolu medeniyeti hangisidir?","Frigler","Lidyalılar","Urartular","İyonyalılar"],
+[3,3,"Hititlerde önemli kararlara katılan ve kralın yetkilerini sınırlayan meclisin adı nedir?","Pankuş","Tavananna","Ziggurat","Karum"],
+[3,3,"Hitit kraliçelerine verilen unvan nedir?","Tavananna","Pankuş","Firavun","Satrap"],
+[3,3,"Asurlu tüccarların Anadolu'da kurduğu ticaret merkezlerine ne ad verilirdi?","Karum","Pankuş","Ziggurat","Agora"],
+[3,3,"Lidya'nın başkenti Sardes'ten İran'daki Susa'ya uzanan ünlü ticaret yolunun adı nedir?","Kral Yolu","İpek Yolu","Baharat Yolu","Kürk Yolu"],
+[3,3,"Su kanalları ve barajlarıyla tanınan, Van'daki Şamran (Menua) Kanalı'nı yapan medeniyet hangisidir?","Urartular","Hititler","Frigler","Sümerler"],
+[3,3,"Bilinen en eski destanlardan biri olan Gılgamış Destanı hangi medeniyete aittir?","Sümerler","Hititler","Lidyalılar","Frigler"],
+[3,3,"Bilim insanı Thales'in (Tales) yaşadığı Milet şehri hangi uygarlığa aittir?","İyonyalılar","Urartular","Hititler","Asurlular"],
+[3,3,"Göbeklitepe 2018 yılında hangi kuruluşun Dünya Mirası Listesi'ne girmiştir?","UNESCO","UNICEF","NATO","FIFA"],
+[3,3,"Hititlerin 'bin tanrılı halk' olarak anılmasının nedeni nedir?","Egemenlik altına aldıkları toplulukların tanrılarını da kabul etmeleri","Bin şehir kurmaları","Bin kral tarafından yönetilmeleri","Bin tapınak yapmaları"],
+[3,3,"Diyarbakır Ergani'de bulunan, ızgara planlı evleri ve bakır kullanımıyla bilinen ilk yerleşim yeri hangisidir?","Çayönü","Çatalhöyük","Hacılar","Alacahöyük"],
+// ===== 4. YAŞAYAN DEMOKRASİMİZ =====
+[4,1,"Halkın yönetimde söz sahibi olduğu, hak ve özgürlüklere önem veren yönetim anlayışına ne ad verilir?","Demokrasi","Saltanat","Krallık","Derebeylik"],
+[4,1,"Türkiye Cumhuriyeti hangi tarihte ilan edildi?","29 Ekim 1923","23 Nisan 1920","30 Ağustos 1922","19 Mayıs 1919"],
+[4,1,"Türkiye Cumhuriyeti’nin kurucusu ve ilk cumhurbaşkanı kimdir?","Mustafa Kemal Atatürk","İsmet İnönü","Kâzım Karabekir","Fevzi Çakmak"],
+[4,1,"Mahalle ya da köyde halkın seçtiği ve en yakın yönetim birimi olan kişi kimdir?","Muhtar","Vali","Kaymakam","Milletvekili"],
+[4,1,"Şehirde çöp toplama, park yapma ve yol temizliği gibi hizmetleri hangi kurum yapar?","Belediye","Muhtarlık","Okul","Hastane"],
+[4,1,"Bir isteğimizi ya da şikâyetimizi resmî bir kuruma yazılı olarak bildirdiğimiz belgeye ne denir?","Dilekçe","Karne","Fatura","Kimlik kartı"],
+[4,1,"Sınıf başkanının öğrencilerin oylarıyla seçilmesi hangi yönetim anlayışına örnektir?","Demokrasi","Saltanat","Krallık","Padişahlık"],
+[4,1,"Bir ilde devleti temsil eden en üst yönetici kimdir?","Vali","Muhtar","Kaymakam","Belediye başkanı"],
+[4,1,"Kâr amacı gütmeden toplum yararına çalışan TEMA, Kızılay gibi kuruluşlara ne ad verilir?","Sivil toplum kuruluşu","Bakanlık","Belediye","Şirket"],
+[4,1,"Vatandaşların seçimlerde oy kullanması aşağıdakilerden hangisine örnektir?","Yönetime katılma","Vergi ödeme","Askerlik yapma","Trafik kurallarına uyma"],
+[4,2,"Bir ilçede devleti temsil eden yönetici kimdir?","Kaymakam","Vali","Muhtar","Belediye başkanı"],
+[4,2,"Yönetme yetkisinin kaynağının millet olmasına ne ad verilir?","Millî egemenlik","Saltanat","Hilafet","Meşrutiyet"],
+[4,2,"Yasalar önünde herkesin aynı haklara sahip olması ve kimseye ayrıcalık tanınmamasına ne denir?","Eşitlik","Ayrıcalık","Saltanat","Sorumluluk"],
+[4,2,"Devletin ve bireylerin yasalara bağlı olması, kimsenin yasaların üstünde olmamasına ne ad verilir?","Hukukun üstünlüğü","Millî egemenlik","Dayanışma","Katılım"],
+[4,2,"Cumhuriyet yönetiminde devlet başkanı nasıl belirlenir?","Seçimle","Babadan oğula geçerek","Kurayla","Padişah tarafından atanarak"],
+[4,2,"Aşağıdakilerden hangisi bir hak değil, bir sorumluluktur?","Vergi ödemek","Eğitim almak","Sağlık hizmeti almak","Düşüncelerini açıklamak"],
+[4,2,"Millî Mücadele’de halkın elindeki az şeyi bile orduyla paylaşması neyin göstergesidir?","Toplumsal dayanışmanın","Bencilliğin","İsrafın","Rekabetin"],
+[4,2,"Aşağıdakilerden hangisi etkin bir vatandaşın davranışı DEĞİLDİR?","Çevresindeki sorunlara ilgisiz kalmak","Haklarını bilmek","Sorumluluklarını yerine getirmek","Seçimlerde oy kullanmak"],
+[4,2,"Deprem ya da salgın gibi durumlarda bazı hakların geçici olarak kısıtlanmasının amacı nedir?","Toplumun sağlığını ve can güvenliğini korumak","Halkı cezalandırmak","Vergileri artırmak","Okulları tamamen kapatmak"],
+[4,2,"Halkın seçtiği milletvekillerinin yasa yaptığı, Ankara’daki kurum hangisidir?","Türkiye Büyük Millet Meclisi","Belediye","Valilik","Kaymakamlık"],
+[4,3,"Türkiye’de kadınlar ilk kez hangi seçimlerde seçme ve seçilme hakkı elde etti (1930)?","Belediye seçimlerinde","Milletvekili seçimlerinde","Cumhurbaşkanlığı seçiminde","Okul seçimlerinde"],
+[4,3,"Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yılda verildi?","1934","1923","1950","1920"],
+[4,3,"Bir mahallede kaldırımlar kırık ve sokak lambaları yanmıyor. Bu sorunun çözümü için dilekçe en uygun hangi kuruma verilir?","Belediyeye","Okul müdürlüğüne","Sağlık ocağına","Postaneye"],
+[4,3,"Aşağıdakilerden hangisi bir sivil toplum kuruluşudur?","TEMA Vakfı","Valilik","Kaymakamlık","Millî Eğitim Bakanlığı"],
+[4,3,"Muhtar, belediye başkanı ve milletvekillerinin seçimle göreve gelmesi demokrasinin hangi özelliğini gösterir?","Yöneticilerin halk tarafından belirlenmesini","Yönetimin babadan oğula geçmesini","Seçimlerin gereksiz olmasını","Yönetimin tek kişiye ait olmasını"],
+[4,3,"Aşağıdakilerden hangisi Cumhuriyetin hayatımıza kazandırdıklarından biridir?","Herkesin eğitim hakkından eşit yararlanması","Yönetimin babadan oğula geçmesi","Seçimlerin kaldırılması","Kadınların yönetime katılmaması"],
+[4,3,"Demokrasilerde farklı görüşlere saygı göstermenin en önemli faydası nedir?","Toplumda barış ve hoşgörüyü korur","Herkesin aynı düşünmesini sağlar","Seçimleri gereksiz kılar","Kuralları ortadan kaldırır"],
+[4,3,"Aşağıdakilerden hangisi çocuk haklarından biri DEĞİLDİR?","Ailesine para kazandırmak için çalışmak zorunda olmak","Eğitim almak","Oyun oynamak","Sağlıklı beslenmek"],
+[4,3,"Laiklik ilkesine göre devlet işleri nasıl yürütülür?","Din ve devlet işleri birbirinden ayrı tutulur","Devlet tek bir kişiye aittir","Yasalar herkese farklı uygulanır","Yöneticiler seçimle belirlenmez"],
+[4,3,"Bir okulda kantin fiyatlarıyla ilgili kararın öğrenci meclisinde oylanarak alınması hangi değeri güçlendirir?","Katılımı","Bencilliği","Ayrıcalığı","İsrafı"],
+// ===== 5. HAYATIMIZDAKİ EKONOMİ =====
+[5,1,"Hayatımızı sürdürmek için karşılanması zorunlu olan gereksinimlere ne denir?","İhtiyaç","İstek","Gider","Tasarruf"],
+[5,1,"Aşağıdakilerden hangisi temel bir ihtiyaçtır?","Beslenme","Oyun konsolu","Yeni model telefon","Tatile çıkmak"],
+[5,1,"Kaynakları israf etmeden dikkatli kullanmaya ne denir?","Tasarruf","İsraf","Gider","Borç"],
+[5,1,"Bir kişinin ya da ailenin kazandığı paraya ne denir?","Gelir","Gider","İstek","Fatura"],
+[5,1,"Belirli bir dönemdeki gelir ve giderlerin planlanmasına ne ad verilir?","Bütçe","Fatura","Kumbara","Kredi"],
+[5,1,"Dişlerimizi fırçalarken musluğu kapatmak neye örnektir?","Su tasarrufuna","İsrafa","Ticarete","Sanayiye"],
+[5,1,"Toprağı işleyerek ürün yetiştirme faaliyetine ne denir?","Tarım","Sanayi","Turizm","Ticaret"],
+[5,1,"Hammaddeleri fabrikalarda işleyerek yeni ürünler üretmeye ne denir?","Sanayi","Tarım","Hayvancılık","Turizm"],
+[5,1,"Malların alınıp satılmasına ne denir?","Ticaret","Tarım","Madencilik","Ormancılık"],
+[5,1,"Kullanmadığımız odanın ışığını kapatmak hangi kaynağı korumamızı sağlar?","Elektrik enerjisini","Ormanları","Toprağı","Denizleri"],
+[5,2,"Aşağıdakilerden hangisi bir ihtiyaç değil, istektir?","Yeni çıkan bir oyuncak","Barınacak bir ev","Sağlıklı yiyecekler","Kışın giyilecek mont"],
+[5,2,"Bir ailenin aylık geliri giderlerinden az olursa ne olur?","Bütçe açık verir","Para biriktirilir","Bütçe dengede olur","Gelir kendiliğinden artar"],
+[5,2,"Bütçe yaparken önce hangisine pay ayrılmalıdır?","İhtiyaçlara","İsteklere","Reklamı yapılan ürünlere","Arkadaşların sahip olduğu ürünlere"],
+[5,2,"Aşağıdakilerden hangisi bir doğal kaynaktır?","Su","Plastik şişe","Bilgisayar","Araba"],
+[5,2,"İnsanların gezip görmesi, dinlenmesi için konaklama ve rehberlik hizmeti sunulan ekonomik faaliyete ne denir?","Turizm","Sanayi","Tarım","Madencilik"],
+[5,2,"Atık kâğıtların geri dönüşüme gönderilmesi en çok hangi kaynağın korunmasına katkı sağlar?","Ormanların","Petrolün","Güneşin","Rüzgârın"],
+[5,2,"İnek, koyun gibi hayvanları besleyip süt, et ve yün elde etmeye ne denir?","Hayvancılık","Ormancılık","Sanayi","Ticaret"],
+[5,2,"Yer altındaki kömür, demir gibi kaynakları çıkarma faaliyetine ne denir?","Madencilik","Balıkçılık","Turizm","Ticaret"],
+[5,2,"Ekmeğin sofraya gelene kadarki doğru sırası hangisidir?","Buğday yetişir → Değirmende un olur → Fırında pişer → Satılır","Fırında pişer → Buğday yetişir → Un olur → Satılır","Un olur → Buğday yetişir → Satılır → Fırında pişer","Satılır → Fırında pişer → Un olur → Buğday yetişir"],
+[5,2,"Bilinçli bir tüketici bir ürünü alırken neye dikkat eder?","Son kullanma tarihine ve etiketine","Yalnızca reklamına","Fiyatına bakmadan almaya","İhtiyacı olmasa da almaya"],
+[5,3,"Ekonomik faaliyetlerin bir yerden başka yere farklılık göstermesinin en önemli nedeni hangisidir?","İklim ve yer şekilleri gibi doğal koşullar","Okul sayısı","İnsanların adları","Takvimdeki günler"],
+[5,3,"Aşağıdakilerden hangisi hizmet sektörüne örnektir?","Öğretmenlik","Buğday yetiştirmek","Kömür çıkarmak","Koyun beslemek"],
+[5,3,"Bir ailenin aylık geliri 20.000 TL, giderleri 18.000 TL’dir. Ay sonunda ne kadar para artar?","2.000 TL","38.000 TL","20.000 TL","18.000 TL"],
+[5,3,"Reklamlardan etkilenip ihtiyaç olmayan ürünler almak hangi sonuca yol açar?","Bütçenin zarar görmesine","Tasarrufun artmasına","Gelirin artmasına","Kaynakların korunmasına"],
+[5,3,"Aşağıdakilerden hangisi yenilenebilir enerji kaynağıdır?","Güneş","Kömür","Petrol","Doğal gaz"],
+[5,3,"Fabrikaların atıklarını arıtmadan nehre bırakması hangi sonucu doğurur?","Su kirlenir ve canlılar zarar görür","Nehirdeki balıklar çoğalır","Tarım ürünleri artar","Suyun kalitesi yükselir"],
+[5,3,"Çay ve fındık üretiminin yaygın olduğu bir il, büyük olasılıkla hangi bölgemizdedir?","Karadeniz","İç Anadolu","Güneydoğu Anadolu","Doğu Anadolu"],
+[5,3,"Üretici → toptancı → perakendeci → tüketici zincirinde “perakendeci” kimdir?","Ürünü tek tek tüketiciye satan market ya da bakkal","Ürünü fabrikada üreten","Ürünü tarlada yetiştiren","Ürünü satın alıp kullanan kişi"],
+[5,3,"Çöpe atılan yiyecekler başka hangi kaynakların da boşa harcanmasına yol açar?","Üretimde kullanılan su, toprak ve emeğin","Hiçbir kaynağın","Yalnızca plastiğin","Yalnızca rüzgârın"],
+[5,3,"Kıyı kesimlerinde balıkçılığın ve turizmin gelişmiş olmasının temel nedeni nedir?","Denize kıyısı olması","Dağlık ve yüksek olması","Çok soğuk olması","Ormanlarının olmaması"],
+// ===== 6. TEKNOLOJİ VE SOSYAL BİLİMLER =====
+[6,1,"Bilgi ve becerilerin, ihtiyaçlarımızı karşılayan araç ve yöntemlere dönüşmesine ne denir?","Teknoloji","Tarım","Gelenek","Folklor"],
+[6,1,"Aşağıdakilerden hangisi bir iletişim teknolojisidir?","Cep telefonu","Saban","Kağnı","Değirmen taşı"],
+[6,1,"İnternette kişisel bilgilerimizi nasıl kullanmalıyız?","Tanımadığımız kişilerle paylaşmamalıyız","Herkesle paylaşmalıyız","Sosyal medyada yayınlamalıyız","Oyunlarda herkese söylemeliyiz"],
+[6,1,"Aşağıdakilerden hangisi bir kişisel bilgidir?","Ev adresimiz","Hava durumu","Bir kitabın adı","Bir şehrin nüfusu"],
+[6,1,"Ulaşım teknolojisindeki gelişmelerin en önemli faydası nedir?","Yolculuklar kısalır ve kolaylaşır","Yolculuklar uzar","Yollar kapanır","İnsanlar seyahat edemez"],
+[6,1,"Aşağıdakilerden hangisi geçmişte kullanılan bir ulaşım aracıdır?","Kağnı","Hızlı tren","Uçak","Metro"],
+[6,1,"İnternette kullandığımız şifreleri kimlerle paylaşmalıyız?","Kimseyle (gerekirse yalnızca ailemizle)","Bütün arkadaşlarımızla","Sosyal medyadaki herkesle","Oyunda tanıştığımız kişilerle"],
+[6,1,"Tablet ve bilgisayarı çok uzun süre kullanmak hangi soruna yol açabilir?","Göz ve duruş bozukluğu gibi sağlık sorunlarına","Daha iyi uykuya","Daha fazla spora","Daha uzun boylu olmaya"],
+[6,1,"Aşağıdakilerden hangisi eğitimde teknoloji kullanımına örnektir?","Akıllı tahtada ders işlemek","Okula hiç gitmemek","Hiç kitap okumamak","Dersi dinlememek"],
+[6,1,"Gözlem, araştırma ve kanıtlara dayanarak düzenli bilgi üretme sürecine ne denir?","Bilim","Masal","Efsane","Tahmin"],
+[6,2,"Dijital araçları ve bilgileri anlayarak, sorgulayarak ve sorumlu biçimde kullanabilme becerisine ne denir?","Dijital okuryazarlık","Finansal okuryazarlık","Harita okuryazarlığı","El sanatları"],
+[6,2,"İnternette karşılaştığımız bir bilgiye karşı nasıl davranmalıyız?","Güvenilir kaynaklardan doğruluğunu kontrol etmeliyiz","Hemen paylaşmalıyız","Kesin doğru kabul etmeliyiz","Hiç düşünmeden ezberlemeliyiz"],
+[6,2,"Telefonun icadı en çok hangi alanda büyük değişiklik yaptı?","İletişim","Tarım","Madencilik","Ormancılık"],
+[6,2,"Röntgen ve MR cihazları gibi teknolojiler en çok hangi alana katkı sağlar?","Sağlık","Turizm","Hayvancılık","Ticaret"],
+[6,2,"Teknolojinin bilinçsiz ve aşırı kullanılması hangi soruna yol açabilir?","Bağımlılığa","Bilgiye kolay ulaşmaya","Hızlı iletişime","Zaman kazanmaya"],
+[6,2,"Tanımadığımız birinden gelen bir bağlantıya (linke) ne yapmalıyız?","Tıklamamalı ve bir büyüğümüze haber vermeliyiz","Hemen tıklamalıyız","Arkadaşlarımıza göndermeliyiz","Şifremizi yazmalıyız"],
+[6,2,"Matbaanın icadının toplum hayatına en önemli etkisi nedir?","Kitaplar çoğaldı ve bilgi hızla yayıldı","Ulaşım hızlandı","Tarım ürünleri arttı","Telefon icat edildi"],
+[6,2,"Aşağıdakilerden hangisi bir siber zorbalık örneğidir?","İnternette birini sürekli alay ederek rahatsız etmek","Arkadaşına ödevinde yardım etmek","Ailesiyle görüntülü konuşmak","Bir oyunu kurallarına göre oynamak"],
+[6,2,"Bir teknolojik ürün alırken en çok neye dikkat edilmelidir?","İhtiyacımıza uygun ve güvenilir olmasına","Sadece reklamına","En pahalı olmasına","Arkadaşımızda olmasına"],
+[6,2,"Biten piller gibi elektronik atıkları nereye atmalıyız?","Atık pil toplama kutularına","Ev çöpüne","Toprağa","Denize"],
+[6,3,"Bilimsel bir araştırma yaparken atılması gereken ilk adım hangisidir?","Bir soru ya da problem belirlemek","Sonuçları yazmak","Rapor hazırlamak","Sonucu tahmin edip bitirmek"],
+[6,3,"Tarımda traktör ve biçerdöver gibi makinelerin kullanılmasının sonucu nedir?","Üretim artar ve iş kolaylaşır","Üretim azalır","Daha çok insan gücü gerekir","Ürünler bozulur"],
+[6,3,"Bir haberin doğru olup olmadığını anlamak için en uygun yol hangisidir?","Farklı güvenilir kaynaklarla karşılaştırmak","Beğeni sayısına bakmak","İlk okuduğumuza inanmak","Paylaşan kişinin çok takipçisi olmasına bakmak"],
+[6,3,"Bir arkadaşımızın fotoğrafını izni olmadan internette paylaşmak hangi hakkı ihlal eder?","Özel hayatın gizliliği hakkını","Eğitim hakkını","Seyahat hakkını","Oy kullanma hakkını"],
+[6,3,"İnternet ve televizyon gibi teknolojilerin kültür üzerindeki etkisi hangisidir?","Farklı kültürleri tanımayı kolaylaştırır","Kültürlerin tamamen yok olmasını sağlar","İnsanların hiç iletişim kurmamasına yol açar","Gelenekleri öğrenmeyi imkânsız kılar"],
+[6,3,"Ekran süresini dengeli kullanmak için hangisi en doğru davranıştır?","Kullanım süresi belirleyip spor ve oyunla dengelemek","Bütün gün ekrana bakmak","Gece geç saatlere kadar oynamak","Yemek yerken de telefon kullanmak"],
+[6,3,"Aşağıdakilerden hangisi başkalarının emeğine saygı gösteren bir davranıştır?","İnternetten aldığımız bir fotoğrafın kaynağını belirtmek","Başkasının ödevini kendi adımızla göndermek","İzinsiz başkasının hesabına girmek","Başkasının yazısını kendi yazımız gibi paylaşmak"],
+[6,3,"Uydu görüntüleri ve dijital arşivler sosyal bilimcilere nasıl yardımcı olur?","Araştırma yapmayı ve bilgiye ulaşmayı kolaylaştırır","Araştırmayı imkânsız hâle getirir","Geçmişi tamamen siler","Haritaları gereksiz kılar"],
+[6,3,"Uzaktan eğitim ve çevrim içi toplantılar hangi teknolojiler sayesinde mümkün olmuştur?","İnternet ve bilgisayar","Telgraf ve mektup","Kağnı ve at arabası","Saban ve orak"],
+[6,3,"Akıllı telefonlarda konum bilgisini herkese açık bırakmanın tehlikesi nedir?","Nerede olduğumuz kötü niyetli kişilerce öğrenilebilir","Telefonun şarjı hiç bitmez","İnternet hızlanır","Hiçbir tehlikesi yoktur"],
+// ===== EK SORULAR: 1. BİRLİKTE YAŞAMAK =====
+[1,1,"Aile, sınıf ve arkadaş çevresi gibi bir arada bulunan insan topluluklarına ne ad verilir?","Sosyal grup","Ekonomi","İklim","Kroki"],
+[1,1,"Aşağıdakilerden hangisi bir sosyal grup DEĞİLDİR?","Bir şehirdeki binalar","Aile","Sınıf","Spor takımı"],
+[1,1,"Komşumuza yaptığımız yemekten bir tabak götürmek hangi değerle ilgilidir?","Komşuluk ve paylaşma","Bencillik","İsraf","Rekabet"],
+[1,1,"Düşen bir arkadaşımıza yardım etmek hangi değeri gösterir?","Yardımseverlik","Kıskançlık","Önyargı","Bencillik"],
+[1,1,"Okul kurallarına uymak bir öğrencinin neyidir?","Sorumluluğu","Ödülü","Tatili","Cezası"],
+[1,1,"Bayramlarda büyüklerimizi ziyaret edip ellerini öpmeye ne ad verilir?","Bayramlaşma","Hıdrellez","İmece","Nevruz"],
+[1,1,"Bir işi birlikte çalışarak daha kolay ve kısa sürede yapmaya ne denir?","İş birliği","Rekabet","Önyargı","Kıskançlık"],
+[1,2,"Bir grubun kurallarına uyulmazsa ne olur?","Grup içindeki uyum bozulur","Grup daha başarılı olur","Herkes daha mutlu olur","Hiçbir şey değişmez"],
+[1,2,"Mahalledeki yaşlı bir komşunun alışverişini yapmak hangi değere örnektir?","Yardımlaşma ve dayanışma","Rekabet","Bencillik","Tutumluluk"],
+[1,2,"Aşağıdakilerden hangisi bir kültürel özelliktir?","Konuştuğumuz dil","Göz rengi","Boy uzunluğu","Saç rengi"],
+[1,2,"Kına gecesi, asker uğurlaması ve düğünlerde yapılan uygulamalar neye örnektir?","Gelenek ve göreneklere","Doğal afetlere","Ekonomik faaliyetlere","Teknolojik gelişmelere"],
+[1,2,"Ahilik teşkilatında esnafın uyması gereken kurallardan biri hangisidir?","Dürüst olmak ve müşteriyi aldatmamak","Malı en pahalıya satmak","Yalnızca kendini düşünmek","Çırak yetiştirmemek"],
+[1,2,"Sivil toplum kuruluşlarında gönüllü çalışmak neye katkı sağlar?","Toplumsal sorunların çözümüne","Kişisel kazancın artmasına","Kuralların ortadan kalkmasına","Çevrenin kirlenmesine"],
+[1,2,"Bir grupta karar alırken en adil yol hangisidir?","Herkesin görüşünü alıp birlikte karar vermek","Yalnızca en güçlünün karar vermesi","Hiç karar almamak","Kura çekip kimseye sormamak"],
+[1,3,"Osmanlı döneminde vakıflar tarafından yapılan ve yolculara konaklama hizmeti veren yapılara ne ad verilirdi?","Kervansaray","Ziggurat","Karum","Müze"],
+[1,3,"Kışın kuşlar için yem bırakmak ve kuş evleri yapmak hangi değerin göstergesidir?","Merhamet ve hayvan sevgisi","Tutumluluk","Rekabet","Bağımsızlık"],
+[1,3,"Osmanlı’da bazı camilerin önüne konan “sadaka taşlarının” amacı nedir?","İhtiyaç sahiplerine kimliklerini bilmeden yardım etmek","Yolcuların dinlenmesini sağlamak","Su ihtiyacını karşılamak","Ticaret yapılmasını kolaylaştırmak"],
+[1,3,"Her rolün beraberinde getirdiği şey nedir?","Sorumluluklar","Cezalar","Tatiller","Ödüller"],
+[1,3,"Sınıfa başka bir kültürden yeni bir öğrenci katıldığında en doğru davranış hangisidir?","Onu tanımaya çalışıp gruba katmak","Onunla alay etmek","Onu yok saymak","Onu oyunlara almamak"],
+[1,3,"Darüşşafaka ve LÖSEV gibi kurumlar ne amaçla çalışır?","İhtiyaç sahiplerine eğitim ve sağlık alanında destek olmak","Ticaret yaparak kâr etmek","Turistlere rehberlik etmek","Yasa yapmak"],
+// ===== EK SORULAR: 2. EVİMİZ DÜNYA =====
+[2,1,"Ara yönler kaç tanedir?","4","2","6","8"],
+[2,1,"Güneş hangi yönde batar?","Batı","Doğu","Kuzey","Güney"],
+[2,1,"Haritalarda yukarısı genellikle hangi yönü gösterir?","Kuzey","Güney","Doğu","Batı"],
+[2,1,"Deprem sırasında bina içindeysek hangisini YAPMAMALIYIZ?","Asansörü kullanmak","Çök - Kapan - Tutun hareketini yapmak","Pencerelerden uzak durmak","Başımızı ve ensemizi korumak"],
+[2,1,"Deprem, sel ve çığ gibi can ve mal kaybına yol açan doğa olaylarına ne denir?","Afet","Mevsim","İklim","Kroki"],
+[2,1,"Türkiye’nin kuzeyindeki deniz hangisidir?","Karadeniz","Akdeniz","Ege Denizi","Marmara Denizi"],
+[2,1,"Üç tarafı denizlerle çevrili kara parçasına ne ad verilir?","Yarımada","Ada","Kıta","Göl"],
+[2,2,"Güneybatı ara yönü hangi iki ana yön arasındadır?","Güney ile batı","Kuzey ile doğu","Güney ile doğu","Kuzey ile batı"],
+[2,2,"Türkiye’nin güneyindeki deniz hangisidir?","Akdeniz","Karadeniz","Marmara Denizi","Ege Denizi"],
+[2,2,"Türkiye’nin batısındaki deniz hangisidir?","Ege Denizi","Karadeniz","Akdeniz","Hazar Denizi"],
+[2,2,"Aşağıdaki kara komşularımızdan hangisi Türkiye’nin doğusundadır?","İran","Yunanistan","Bulgaristan","Suriye"],
+[2,2,"Okullarda yapılan deprem ve yangın tatbikatlarının amacı nedir?","Afet anında doğru davranmayı öğrenmek","Dersleri iptal etmek","Bahçede oyun oynamak","Okulu boşaltıp tatil yapmak"],
+[2,2,"Sel felaketine karşı alınabilecek önlemlerden biri hangisidir?","Dere yataklarına ev yapmamak","Ormanları kesmek","Su kanallarını çöple doldurmak","Dere kenarlarını betonla daraltmak"],
+[2,2,"“Okulumuz parkın kuzeyinde, caminin yanındadır.” cümlesi neyi anlatır?","Göreceli konumu","Bir afeti","Bir kültürel mirası","Bir ekonomik faaliyeti"],
+[2,3,"Türkiye’nin hem Asya hem de Avrupa’da toprakları olmasının sonucu nedir?","İki kıta arasında köprü olması","Hiç komşusunun olmaması","Denizlerinin olmaması","Her yerde aynı iklimin görülmesi"],
+[2,3,"Aşağıdaki illerimizden hangisi Gürcistan ile sınır komşusudur?","Artvin","Hatay","Edirne","Van"],
+[2,3,"Hatay ilimiz hangi ülkeyle sınır komşusudur?","Suriye","Irak","İran","Gürcistan"],
+[2,3,"Türkiye ile Yunanistan arasındaki kara sınırının büyük bölümünü hangi akarsu oluşturur?","Meriç Nehri","Fırat Nehri","Kızılırmak","Dicle Nehri"],
+[2,3,"Aşağıdaki illerimizden hangisi Ermenistan ile sınır komşusudur?","Kars","Hatay","Edirne","Şırnak"],
+[2,3,"Bir depremden sonra binaya hemen geri girmemeliyiz. Bunun nedeni nedir?","Artçı depremler olabilir","Bina daha sağlam hâle gelmiştir","Elektrikler hemen gelir","Deprem kesinlikle bitmiştir"],
+// ===== EK SORULAR: 3. ORTAK MİRASIMIZ =====
+[3,1,"Aşağıdakilerden hangisi elle tutulabilen, gözle görülebilen bir kültürel miras ögemizdir?","Topkapı Sarayı","Masal anlatmak","Ninni söylemek","Halk oyunu oynamak"],
+[3,1,"Aşağıdakilerden hangisi somut olmayan kültürel mirasımızdır?","Türk kahvesi kültürü","Galata Kulesi","Efes Antik Kenti","Sümela Manastırı"],
+[3,1,"Efes Antik Kenti hangi ilimizdedir?","İzmir","Antalya","Muğla","Aydın"],
+[3,1,"Dev taş heykelleriyle ünlü Nemrut Dağı hangi ilimizdedir?","Adıyaman","Van","Erzurum","Kayseri"],
+[3,1,"Peri bacalarıyla ünlü Kapadokya bölgesi büyük ölçüde hangi ilimizdedir?","Nevşehir","Trabzon","Edirne","Muğla"],
+[3,1,"Tarihî eserleri korumak için ne yapmalıyız?","Üzerlerine yazı yazmamalı, zarar vermemeliyiz","Taşlarını alıp eve götürmeliyiz","Üzerlerine çıkıp oynamalıyız","Etrafına çöp atmalıyız"],
+[3,1,"Sümerler yazılarını hangi malzemenin üzerine yazarlardı?","Kil tablet","Kâğıt","Cam","Plastik"],
+[3,2,"Aşağıdakilerden hangisi Anadolu’da kurulan bir İlk Çağ medeniyetidir?","Hititler","Sümerler","Babiller","Asurlular"],
+[3,2,"Aşağıdakilerden hangisi bir Mezopotamya medeniyetidir?","Asurlular","Hititler","Frigler","Lidyalılar"],
+[3,2,"Anadolu’nun pek çok medeniyete ev sahipliği yapmasının nedeni nedir?","Verimli toprakları, uygun iklimi ve ticaret yolları üzerinde olması","Hiç dağının olmaması","Her yerinin çöl olması","Denizlerden uzak olması"],
+[3,2,"Lidyalıların parayı kullanmaya başlaması en çok hangi alanı kolaylaştırdı?","Ticareti","Avcılığı","Mimariyi","Denizciliği"],
+[3,2,"Urartular özellikle hangi alanda ileri gitmişlerdir?","Maden işlemeciliğinde","Parayı bulmakta","Çivi yazısını icat etmekte","Denizcilikte"],
+[3,2,"Hititler yazı olarak neleri kullanmıştır?","Çivi yazısı ve hiyeroglif","Latin alfabesi","Arap alfabesi","Göktürk alfabesi"],
+[3,2,"Aşağıdakilerden hangisi Sümerlerin buluşlarından biri olarak bilinir?","Tekerlek","Matbaa","Pusula","Kâğıt para"],
+[3,3,"Babil’de bulunan ve dünyanın yedi harikasından biri sayılan yapı hangisidir?","Asma Bahçeler","Göbeklitepe","Kral Yolu","Hattuşa Surları"],
+[3,3,"Asurlu tüccarların Anadolu’ya getirdiği en önemli kültürel yenilik nedir?","Yazı","Para","Kâğıt","Matbaa"],
+[3,3,"Efsaneye göre Gordion’daki düğümü kılıcıyla kesen komutan kimdir?","Büyük İskender","Kral Midas","Hammurabi","Gılgamış"],
+[3,3,"İyonyalılar hangi bölgede yaşamıştır?","Batı Anadolu’nun Ege kıyılarında","Doğu Anadolu’da","Mezopotamya’da","Karadeniz kıyılarında"],
+[3,3,"Hitit kanunlarında suç işleyenlere genellikle hangi ceza verilirdi?","Zararı ödeme (tazminat)","Göz için göz cezası","Hiç ceza verilmezdi","Sürgün cezası"],
+[3,3,"Geleneksel ahşap evleriyle UNESCO Dünya Mirası Listesi’nde yer alan Safranbolu hangi ilimizdedir?","Karabük","Bursa","Kastamonu","Sinop"],
+// ===== EK SORULAR: 4. YAŞAYAN DEMOKRASİMİZ =====
+[4,1,"Bir şehrin belediye başkanını kimler seçer?","O şehirde oy kullanma hakkı olan vatandaşlar","Vali","Muhtar","Okul müdürleri"],
+[4,1,"Ülkemizin yönetim şekli nedir?","Cumhuriyet","Saltanat","Krallık","Halifelik"],
+[4,1,"Düşüncelerimizi başkalarına saygılı biçimde söylemek hangi hakkı kullanmaktır?","Düşünce ve ifade özgürlüğünü","Seyahat özgürlüğünü","Mülkiyet hakkını","Çalışma hakkını"],
+[4,1,"23 Nisan 1920’de Ankara’da açılan meclisimiz hangisidir?","Türkiye Büyük Millet Meclisi","Mebusan Meclisi","Belediye Meclisi","Öğrenci Meclisi"],
+[4,1,"Aşağıdakilerden hangisi bir hak örneğidir?","Eğitim almak","Vergi ödemek","Trafik kurallarına uymak","Askerlik yapmak"],
+[4,1,"Okulda öğrencilerin görüşlerini okul yönetimine ileten kurula ne ad verilir?","Öğrenci meclisi","Belediye","Valilik","Muhtarlık"],
+[4,1,"Seçimlerde oyun kimseye gösterilmeden kullanılmasına ne denir?","Gizli oy","Açık oy","Ortak oy","Zorunlu oy"],
+[4,2,"Aşağıdakilerden hangisi muhtarın görevlerinden biridir?","Mahalleliye yerleşim yeri belgesi vermek","Kanun yapmak","Ordu kurmak","Okul binası yapmak"],
+[4,2,"Türkiye’de milletvekilleri kaç yılda bir seçilir?","5","2","10","1"],
+[4,2,"Aşağıdakilerden hangisi bir sivil toplum kuruluşu DEĞİLDİR?","Belediye","Türk Kızılay","TEMA Vakfı","Yeşilay"],
+[4,2,"Haklarımızı kullanırken neye dikkat etmeliyiz?","Başkalarının haklarına zarar vermemeye","Yalnızca kendimizi düşünmeye","Kuralları görmezden gelmeye","Herkesi susturmaya"],
+[4,2,"Vatandaşların ödediği vergilerle neler yapılır?","Okul, hastane ve yol gibi hizmetler","Yalnızca kişisel harcamalar","Hiçbir şey yapılmaz","Sadece reklamlar"],
+[4,2,"Cumhuriyetle birlikte kadınlara seçme ve seçilme hakkı tanınması hangi ilkenin göstergesidir?","Eşitlik","Ayrıcalık","Saltanat","Bağımlılık"],
+[4,2,"Bir sorunun çözümü için valiliğe dilekçe vermek neye örnektir?","Dilekçe hakkını kullanmaya","Vergi ödemeye","Askerlik yapmaya","Seyahat etmeye"],
+[4,3,"Türkiye’de seçimlerde oy kullanabilmek için kaç yaşını doldurmak gerekir?","18","16","21","25"],
+[4,3,"Türkiye’de cumhurbaşkanı kaç yıl için seçilir?","5","2","7","10"],
+[4,3,"Demokratik bir ülkede yasaları kim yapar?","Halkın seçtiği meclis","Tek bir kişi","Yalnızca askerler","Yabancı devletler"],
+[4,3,"Etkin bir vatandaş mahallesindeki parkın bakımsız olduğunu görünce ne yapar?","Belediyeye dilekçe vererek durumu bildirir","Hiçbir şey yapmaz","Parka daha çok zarar verir","Sadece şikâyet edip söylenir"],
+[4,3,"Aşağıdakilerden hangisi seçimle değil, atamayla göreve gelir?","Vali","Muhtar","Belediye başkanı","Milletvekili"],
+[4,3,"Cumhuriyetin ilanıyla egemenlik kime verilmiştir?","Millete","Padişaha","Bir aileye","Yabancı devletlere"],
+// ===== EK SORULAR: 5. HAYATIMIZDAKİ EKONOMİ =====
+[5,1,"Ailemizdeki büyüklerin para kazanmak için yaptığı işe ne denir?","Meslek","Hobi","Oyun","Tatil"],
+[5,1,"Elektrik, su ve doğal gaz faturaları ailenin bütçesinde neyi oluşturur?","Gideri","Geliri","Tasarrufu","Kazancı"],
+[5,1,"Kumbarada para biriktirmek neye örnektir?","Tasarrufa","İsrafa","Borca","Harcamaya"],
+[5,1,"Musluğu açık bırakıp suyu boşa akıtmak neye örnektir?","İsrafa","Tasarrufa","Ticarete","Üretime"],
+[5,1,"Buğday, pamuk ve fındık hangi ekonomik faaliyetle elde edilir?","Tarım","Madencilik","Sanayi","Turizm"],
+[5,1,"Denizden ve göllerden balık tutmak hangi ekonomik faaliyettir?","Balıkçılık","Madencilik","Sanayi","Turizm"],
+[5,1,"Markete gidip ihtiyacı olan ürünleri satın alan kişiye ne denir?","Tüketici","Üretici","Toptancı","Fabrikatör"],
+[5,2,"Üretilen malların tüketiciye ulaşmasını hangi faaliyetler sağlar?","Ticaret ve ulaştırma","Avcılık ve toplayıcılık","Madencilik","Ormancılık"],
+[5,2,"Bir ailenin bütçesinde öncelikle hangi harcamalara yer verilmelidir?","Kira, gıda ve fatura gibi zorunlu giderlere","Yeni oyuncaklara","Pahalı tatillere","Reklamı yapılan ürünlere"],
+[5,2,"Aşağıdakilerden hangisi yenilenemeyen bir enerji kaynağıdır?","Kömür","Güneş","Rüzgâr","Akarsu"],
+[5,2,"Bir ürünün etiketinde hangi bilgiler yer alır?","İçeriği, fiyatı, üretim ve son kullanma tarihi","Yalnızca reklamı","Satıcının adresi","Hiçbir bilgi yer almaz"],
+[5,2,"Kullandığımız plastik şişeleri nereye atmalıyız?","Geri dönüşüm kutusuna","Denize","Ormana","Sokağa"],
+[5,2,"Aşağıdakilerden hangisi bir sanayi ürünüdür?","Kumaş","Pamuk","Buğday","Fındık"],
+[5,2,"Türkiye’de turizmin en çok geliştiği kıyılar hangileridir?","Akdeniz ve Ege kıyıları","Hiçbir kıyı","Yalnızca göl kıyıları","Yalnızca nehir kıyıları"],
+[5,3,"Bir ailenin aylık geliri 25.000 TL’dir. Kira 10.000 TL, mutfak 8.000 TL, faturalar 4.000 TL ise ay sonunda ne kadar para artar?","3.000 TL","5.000 TL","7.000 TL","22.000 TL"],
+[5,3,"Pamuk tarlada yetişir, fabrikada kumaş olur, mağazada tişört olarak satılır. Bu örnek neyi gösterir?","Tarım, sanayi ve ticaretin birbirine bağlı olduğunu","Ekonomik faaliyetlerin birbirinden bağımsız olduğunu","Yalnızca tarımın önemli olduğunu","Ticaretin gereksiz olduğunu"],
+[5,3,"Doğal kaynaklar bilinçsizce kullanılırsa ne olur?","Tükenir ve gelecek nesillere yetmez","Kendiliğinden çoğalır","Hiçbir şey olmaz","Daha temiz hâle gelir"],
+[5,3,"Bir bölgede çok sayıda fabrika kurulması hangi çevre sorununu artırabilir?","Hava ve su kirliliğini","Ormanların çoğalmasını","Kuş sayısının artmasını","Temiz hava miktarının artmasını"],
+[5,3,"Türkiye’de çay tarımının en yoğun yapıldığı il hangisidir?","Rize","Konya","Antalya","Erzurum"],
+[5,3,"Güneydoğu Anadolu Bölgesi’nde sulama sayesinde en çok yetiştirilen sanayi bitkisi hangisidir?","Pamuk","Çay","Fındık","Muz"],
+// ===== EK SORULAR: 6. TEKNOLOJİ VE SOSYAL BİLİMLER =====
+[6,1,"Aşağıdakilerden hangisi internete bağlanmamızı sağlayan bir cihazdır?","Bilgisayar","Saban","Kağnı","Orak"],
+[6,1,"Geçmişte haberleşmek için kullanılan yollardan biri hangisidir?","Mektup ve posta güvercini","Akıllı telefon","E-posta","Görüntülü arama"],
+[6,1,"Yeni teknolojik ürünler geliştirmek için en çok neye ihtiyaç vardır?","Bilimsel bilgiye","Şansa","Masallara","Tahmine"],
+[6,1,"İnternette tanımadığımız biri bizimle buluşmak isterse ne yapmalıyız?","Kabul etmemeli ve hemen ailemize söylemeliyiz","Hemen buluşmalıyız","Adresimizi vermeliyiz","Kimseye söylememeliyiz"],
+[6,1,"Aşağıdakilerden hangisi tarımda kullanılan modern bir araçtır?","Traktör","Saban","Orak","Düven"],
+[6,1,"Elektriğin kullanılmaya başlanmasıyla evlerde hangisi yaygınlaştı?","Ampulle aydınlanma","Mum","Gaz lambası","Meşale"],
+[6,1,"İnternet oyunlarında gerçek adımız yerine takma ad kullanmak neyi korur?","Kişisel bilgilerimizi","Oyunun hızını","Bilgisayarın rengini","İnternetin fiyatını"],
+[6,2,"Bilim insanları bir konuyu araştırırken ne yapar?","Gözlem ve deney yapar","Tahmin edip bırakır","Hiç araştırmaz","Yalnızca hayal kurar"],
+[6,2,"Sosyal bilimler en çok neyi inceler?","İnsanı ve toplumu","Yalnızca bitkileri","Yıldızları","Kimyasal maddeleri"],
+[6,2,"Tarihçiler geçmişi öğrenmek için hangi kaynaklardan yararlanır?","Yazılı belgeler, kitabeler ve tarihî eserler","Rüyalar","Masallar","Tahminler"],
+[6,2,"Teknolojinin çevreye olan olumsuz etkilerinden biri hangisidir?","Elektronik atıkların doğayı kirletmesi","Ağaçların çoğalması","Havanın temizlenmesi","Suların artması"],
+[6,2,"Buzdolabının icadının en önemli faydası nedir?","Yiyeceklerin uzun süre bozulmadan saklanması","Evin ısınması","Çamaşırların yıkanması","İletişimin kolaylaşması"],
+[6,2,"Haritalarda ve araçlarda yer bulmamızı sağlayan uydu tabanlı teknoloji hangisidir?","GPS","Telgraf","Daktilo","Gramofon"],
+[6,2,"Bir internet sitesinin güvenilir olup olmadığını anlamak için neye bakılmalıdır?","Kimin hazırladığına ve kaynaklarına","Reklam sayısına","Renklerinin güzelliğine","Ziyaretçi sayısına"],
+[6,3,"İlk Türk matbaasını kuran kişi kimdir?","İbrahim Müteferrika","Piri Reis","Mimar Sinan","Evliya Çelebi"],
+[6,3,"Ünlü dünya haritasını çizen Türk denizci kimdir?","Piri Reis","Barbaros Hayreddin","Evliya Çelebi","Katip Çelebi"],
+[6,3,"Bilginin çok hızlı yayılmasının toplum hayatına etkisi nedir?","Haberler ve gelişmeler kısa sürede herkese ulaşır","İnsanlar hiçbir şey öğrenemez","İletişim tamamen durur","Herkes aynı şeyi düşünür"],
+[6,3,"Gerçek olup olmadığından emin olmadığımız bir görseli ne yapmalıyız?","Güvenilir kaynaklarla doğrulamadan paylaşmamalıyız","Hemen herkese göndermeliyiz","Kesin gerçek kabul etmeliyiz","Üzerine yorum yazıp yaymalıyız"],
+[6,3,"Teknolojik ürünlerin engelli bireyler de dâhil herkesin kullanabileceği şekilde tasarlanmasına ne denir?","Erişilebilirlik","Tasarruf","Bağımlılık","Rekabet"],
+[6,3,"Harezmî, Bîrûnî ve Uluğ Bey gibi bilginler hangi alanlardaki çalışmalarıyla tanınır?","Matematik ve astronomi","Moda ve tasarım","Futbol","Aşçılık"]
+];
+const AREA={1:"Birlikte Yaşamak",2:"Evimiz Dünya",3:"Ortak Mirasımız",4:"Yaşayan Demokrasimiz",5:"Hayatımızdaki Ekonomi",6:"Teknoloji ve Sosyal Bilimler"};
+const ICON={1:"🤝",2:"🌍",3:"🏛️",4:"🗳️",5:"💰",6:"💡"};
+const COLORS=[["#e11d2e","#8f0b16"],["#1d6fe1","#0b3d8f"],["#16a34a","#0d5f2a"],["#9333ea","#5b1a99"]];
+const DEF=["Kırmızı Takım","Mavi Takım","Yeşil Takım","Mor Takım"];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const CFG={n:2,r:8,t:20};
+let SND=true,AC=null;
+function tone(f,d=.15,type="sine",v=.15,delay=0){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+delay;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.stop(t+d+.02)}catch(e){}}
+const sOk=()=>{tone(660,.12,"triangle");tone(880,.12,"triangle",.15,.1);tone(1175,.25,"triangle",.15,.2)};
+const sBad=()=>{tone(220,.35,"sawtooth",.1);tone(160,.4,"sawtooth",.1,.15)};
+const sCoin=()=>{for(let i=0;i<5;i++)tone(1300+i*120,.08,"square",.06,i*.07)};
+const sSad=()=>{tone(400,.2,"triangle",.12);tone(300,.25,"triangle",.12,.2);tone(200,.4,"triangle",.12,.45)};
+function toggleSnd(){SND=!SND;$("snd").textContent=SND?"🔊":"🔇"}
+function fs(){const d=document;if(!d.fullscreenElement)d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen();else d.exitFullscreen()}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id))}
+function seg(id,key){document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");CFG[key]=+b.dataset.v;if(key==="n")drawTeams()})}
+seg("sgN","n");seg("sgR","r");seg("sgT","t");
+function drawTeams(){const old=[...document.querySelectorAll("#teams input")].map(i=>i.value);$("teams").innerHTML=DEF.map((d,i)=>`<input id="tn${i}" maxlength="18" value="${old[i]||d}" style="background:${COLORS[i][0]};border-color:${COLORS[i][1]}" class="${i<CFG.n?"":"off"}" ${i<CFG.n?"":"disabled"}>`).join("")}
+drawTeams();
+$("areas").innerHTML=[1,2,3,4,5,6].map(a=>`<label class="chk"><input type="checkbox" class="ar" value="${a}" checked> ${ICON[a]} <b>${a}.</b> ${AREA[a]}</label>`).join("");
+function setAll(v){document.querySelectorAll(".ar").forEach(c=>c.checked=!!v)}
+
+/* SANDIK İÇERİKLERİ */
+const LOOT=[
+ {k:"g",v:10,w:13,e:"🪙",t:"+10 altın"},{k:"g",v:20,w:13,e:"🪙",t:"+20 altın"},{k:"g",v:30,w:11,e:"💰",t:"+30 altın"},
+ {k:"g",v:40,w:7,e:"💰",t:"+40 altın"},{k:"g",v:50,w:5,e:"👑",t:"+50 altın"},
+ {k:"x2",w:6,e:"✨",t:"Altınların ×2!"},{k:"x3",w:2,e:"🌟",t:"Altınların ×3!"},
+ {k:"lose",w:5,e:"🕳️",t:"Altınların %25’i kayboldu!"},{k:"zero",w:8,e:"🕸️",t:"Boş sandık!"},
+ {k:"steal",w:8,e:"🦊",t:"Rakipten %25 çal!"},{k:"swap",w:3,e:"🔄",t:"Takas! Altınları değiştir"},
+ {k:"gift",w:3,e:"🎁",t:"Hediye! Rakibe 15 altın ver"}
+];
+function rollLoot(t){
+  const others=T.filter((x,i)=>i!==t);
+  const ok=L=>{const g=T[t].g;
+    if((L.k==="x2"||L.k==="x3"||L.k==="lose")&&g<20)return false;
+    if(L.k==="steal"&&!others.some(o=>o.g>=8))return false;
+    if(L.k==="swap"&&!others.some(o=>o.g>g))return false;
+    if(L.k==="gift"&&g<15)return false;return true};
+  const pool=LOOT.filter(ok),sum=pool.reduce((s,l)=>s+l.w,0);let r=Math.random()*sum;
+  for(const L of pool){r-=L.w;if(r<=0)return L}return pool[0];
+}
+
+let T=[],Q=[],qi=0,cur=null,timer=null,phase="";
+function startGame(){
+  const areas=[...document.querySelectorAll(".ar:checked")].map(c=>+c.value);
+  if(!areas.length){$("warn").textContent="En az 1 öğrenme alanı seçin.";return}
+  $("warn").textContent="";
+  T=[];for(let i=0;i<CFG.n;i++)T.push({name:($("tn"+i).value.trim()||DEF[i]),g:0,c:0,col:COLORS[i]});
+  const total=CFG.n*CFG.r,pool=RAW.filter(r=>areas.includes(r[0])),used=new Set();Q=[];
+  for(let k=0;k<total;k++){const step=Math.floor(k/CFG.n),R=CFG.r;const tier=step<R/3?1:step<2*R/3?2:3;
+    let c=pool.filter(r=>r[1]===tier&&!used.has(r));if(!c.length)c=pool.filter(r=>!used.has(r));if(!c.length){used.clear();c=pool}
+    const q=c[Math.random()*c.length|0];used.add(q);Q.push(q)}
+  qi=0;show("game");nextQ();
+}
+const teamOf=i=>i%T.length;
+function drawBar(fl){
+  $("sbar").innerHTML=T.map((t,i)=>`<div class="tm ${phase!=="end"&&i===teamOf(qi)?"turn":""} ${fl===i?"flash":""}" id="tm${i}" style="background:${t.col[0]}"><div class="nm">${t.name}</div><div class="pt">🪙 ${t.g}</div></div>`).join("");
+}
+function nextQ(){
+  if(qi>=Q.length){endGame();return}
+  phase="q";const t=teamOf(qi),q=Q[qi],ans=shuffle([0,1,2,3]);
+  cur={t,q,ans,ci:ans.indexOf(0)};
+  $("who").textContent="Sıra: "+T[t].name;$("who").style.background=T[t].col[0];
+  $("prog").textContent=`Soru ${qi+1} / ${Q.length} · ${["","⭐ Kolay","⭐⭐ Orta","⭐⭐⭐ Zor"][q[1]]}`;
+  drawBar();
+  $("stage").innerHTML=`<div class="q"><span class="ar">${ICON[q[0]]} ${AREA[q[0]]}</span>${q[2]}</div>
+   <div class="tline" id="tl"><i id="ti"></i></div>
+   <div class="opts">${ans.map((k,i)=>`<button class="opt" data-i="${i}" onclick="pick(${i})"><b>${i+1}</b><span>${q[3+k]}</span></button>`).join("")}</div>
+   <div class="msg" id="msg"></div><div class="acts" id="acts"></div>`;
+  clearInterval(timer);
+  if(CFG.t){const end=Date.now()+CFG.t*1000;timer=setInterval(()=>{const l=end-Date.now();$("ti").style.width=Math.max(0,l/(CFG.t*10))+"%";if(l<=0){clearInterval(timer);pick(-1)}},100)}else $("tl").style.visibility="hidden";
+}
+function pick(i){
+  if(phase!=="q")return;phase="ans";clearInterval(timer);
+  document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(k===cur.ci)b.classList.add("ok");else if(k===i)b.classList.add("bad");else b.classList.add("dim")});
+  if(i===cur.ci){sOk();T[cur.t].c++;$("msg").textContent="✅ Doğru! Sandık seçme zamanı…";setTimeout(showChests,1100)}
+  else{sBad();$("msg").textContent=i<0?"⏰ Süre doldu! Sandık yok.":"❌ Yanlış! Bu tur sandık yok.";
+    $("acts").innerHTML=`<button class="big" onclick="advance()">Sıradaki takım ➜</button>`}
+}
+function showChests(){
+  phase="chest";const t=cur.t;
+  cur.loot=[rollLoot(t),rollLoot(t),rollLoot(t)];
+  $("stage").innerHTML=`<div class="msg">🗝️ <span style="color:${T[t].col[0]};background:#fff;border-radius:10px;padding:0 10px">${T[t].name}</span> bir sandık seçsin!</div>
+  <div class="chests">${cur.loot.map((L,i)=>`<button class="chest" data-i="${i}" onclick="openChest(${i})"><div class="in"><div class="f">🧰<span>${i+1}</span></div><div class="b"><div class="e">${L.e}</div><div class="t">${L.t}</div></div></div></button>`).join("")}</div>
+  <div class="msg" id="msg"></div><div class="acts" id="acts"></div>`;
+  tone(500,.1);tone(700,.1,"sine",.12,.1);
+}
+function openChest(i){
+  if(phase!=="chest")return;phase="open";
+  const ch=document.querySelectorAll(".chest");ch[i].classList.add("open");
+  const L=cur.loot[i],t=cur.t,me=T[t];
+  setTimeout(()=>{ch.forEach((c,k)=>{if(k!==i){c.classList.add("open","other")}})},900);
+  setTimeout(()=>{
+    if(L.k==="g"){me.g+=L.v;sCoin();done(`${me.name} ${L.v} altın kazandı!`)}
+    else if(L.k==="x2"||L.k==="x3"){const m=L.k==="x2"?2:3,old=me.g;me.g*=m;sCoin();confetti(80);done(`${me.name}: ${old} → ${me.g} altın!`)}
+    else if(L.k==="lose"){const l=Math.ceil(me.g*.25);me.g-=l;sSad();done(`${me.name} ${l} altın kaybetti!`)}
+    else if(L.k==="zero"){sSad();done("Sandık boş çıktı…")}
+    else chooseTarget(L);
+  },700);
+}
+function chooseTarget(L){
+  const t=cur.t,me=T[t];
+  const cand=T.map((x,i)=>i).filter(i=>i!==t&&(L.k==="steal"?T[i].g>=8:L.k==="swap"?T[i].g>me.g:true));
+  const txt={steal:"🦊 Kimden çalmak istersiniz?",swap:"🔄 Kiminle takas yapmak istersiniz?",gift:"🎁 Kime hediye vermek istersiniz?"}[L.k];
+  $("msg").textContent=txt;
+  $("acts").innerHTML=cand.map(i=>`<button class="tb" style="background:${T[i].col[0]}" onclick="applyT('${L.k}',${i})">${T[i].name} (🪙 ${T[i].g})</button>`).join("");
+}
+function applyT(k,o){
+  const me=T[cur.t],ot=T[o];
+  if(k==="steal"){const s=Math.ceil(ot.g*.25);ot.g-=s;me.g+=s;sCoin();done(`${me.name}, ${ot.name} takımından ${s} altın çaldı! 🦊`,o)}
+  else if(k==="swap"){[me.g,ot.g]=[ot.g,me.g];sCoin();confetti(60);done(`${me.name} ile ${ot.name} altınlarını değişti! 🔄`,o)}
+  else{me.g-=15;ot.g+=15;tone(880,.2);done(`${me.name}, ${ot.name} takımına 15 altın hediye etti 🎁`,o)}
+}
+function done(msg,o){
+  phase="done";$("msg").textContent=msg;drawBar(cur.t);if(o!=null)setTimeout(()=>{const e=$("tm"+o);e&&e.classList.add("flash")},10);
+  $("acts").innerHTML=`<button class="big" onclick="advance()">${qi+1>=Q.length?"🏁 Sonuçlar":"Sıradaki takım ➜"}</button>`;
+}
+function advance(){qi++;nextQ()}
+function endGame(){
+  phase="end";clearInterval(timer);
+  const s=T.map(t=>({...t})).sort((a,b)=>b.g-a.g);
+  const tie=s.length>1&&s[0].g===s[1].g;
+  $("wtitle").textContent=tie?"🤝 Berabere!":"🏆 "+s[0].name+" kazandı!";
+  const med=["🥇","🥈","🥉","4️⃣"];let rank=0;
+  $("podium").innerHTML=s.map((t,k)=>{if(k&&t.g<s[k-1].g)rank=k;return`<div class="pr" style="background:${t.col[0]}"><span class="m">${med[rank]}</span>${t.name}<span class="s">🪙 ${t.g} · ${t.c} doğru</span></div>`}).join("");
+  show("end");confetti(220);sCoin();
+}
+document.addEventListener("keydown",e=>{const k=+e.key;
+  if(phase==="q"&&k>=1&&k<=4)pick(k-1);
+  else if(phase==="chest"&&k>=1&&k<=3)openChest(k-1);
+  else if(e.key==="Enter"&&(phase==="done"||phase==="ans")&&document.querySelector("#acts .big"))advance();
+});
+const cv=$("cf"),cx=cv.getContext("2d");let parts=[];
+function confetti(n){cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,r:5+Math.random()*7,c:["#ffc83d","#ffe08a","#f59e0b","#fff","#e11d2e","#1d6fe1"][i%6],a:Math.random()*6});if(parts.length===n)requestAnimationFrame(cfLoop)}
+function cfLoop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+20);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.6);cx.restore()});if(parts.length)requestAnimationFrame(cfLoop);else cx.clearRect(0,0,cv.width,cv.height)}
+</script>
+</body>
+</html>
