@@ -150,8 +150,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
 <canvas id="fx"></canvas>
 
 <script>
-const AREA={"1": "İşgaller ve Kurtuluşun İlk Adımları", "2": "TBMM ve Cepheler", "3": "Zafer, Cumhuriyet ve Kahramanlar"},ICON={"1": "⚓", "2": "🏛️", "3": "🎖️"},OFF=[];
-const P=[[1, "Mondros Ateşkesi", "İşgallerin başlamasına yol açan antlaşma"], [1, "19 Mayıs 1919", "Mustafa Kemal'in Samsun'a çıkışı"], [1, "Bandırma Vapuru", "Mustafa Kemal'i Samsun'a götüren gemi"], [1, "Amasya Genelgesi", "Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır"], [1, "Erzurum Kongresi", "Doğu illerinin temsilcileriyle toplanan kongre"], [1, "Sivas Kongresi", "Tüm cemiyetlerin birleştirildiği kongre"], [1, "Kuva-yi Milliye", "İşgallere karşı kurulan millî kuvvetler"], [1, "15 Mayıs 1919", "İzmir'in Yunanlılarca işgali"], [1, "Hasan Tahsin", "İzmir'de düşmana ilk kurşunu atan gazeteci"], [1, "Havza Genelgesi", "Halkı işgalleri protesto etmeye çağırdı"], [1, "Misak-ı Millî", "Millî sınırlarımızı belirleyen yemin"], [1, "Heyet-i Temsiliye", "Kongrelerde seçilen temsil kurulu"], [1, "16 Mart 1920", "İstanbul'un resmen işgali"], [2, "23 Nisan 1920", "TBMM'nin açılışı"], [2, "Doğu Cephesi", "Ermenilere karşı savaşılan cephe"], [2, "Kâzım Karabekir", "Doğu Cephesi komutanı"], [2, "Güney Cephesi", "Fransızlara karşı savaşılan cephe"], [2, "Batı Cephesi", "Yunanlılara karşı savaşılan cephe"], [2, "Sütçü İmam", "Maraş'ta direnişi başlatan kahraman"], [2, "Şahin Bey", "Antep savunmasının kahramanı"], [2, "İsmet Paşa", "I. ve II. İnönü Savaşlarının komutanı"], [2, "Sakarya Savaşı", "Mustafa Kemal'e Gazi unvanı kazandırdı"], [2, "Gümrü Antlaşması", "Doğu Cephesi'ni kapatan antlaşma"], [2, "Ankara Antlaşması", "Fransızlarla imzalanan, Güney Cephesi'ni kapatan antlaşma"], [2, "Tekâlif-i Millîye", "Halktan ordu için yardım istenen emirler"], [2, "Nene Hatun", "Erzurum'da Aziziye Tabyası'nı savunan kadın"], [2, "Şerife Bacı", "Cephane taşırken donarak şehit olan kahraman"], [3, "30 Ağustos 1922", "Başkomutanlık Meydan Muharebesi zaferi"], [3, "9 Eylül 1922", "İzmir'in kurtuluşu"], [3, "Mudanya Ateşkesi", "Savaşı silahla sona erdiren antlaşma"], [3, "Lozan Antlaşması", "Yeni Türk devletinin tapusu"], [3, "29 Ekim 1923", "Cumhuriyetin ilanı"], [3, "Ankara", "Yeni Türk devletinin başkenti"], [3, "Mustafa Kemal Atatürk", "İlk cumhurbaşkanımız"], [3, "İsmet İnönü", "İlk başbakanımız"], [3, "Fevzi Çakmak", "Genelkurmay başkanı olan mareşal"], [3, "Mehmet Akif Ersoy", "İstiklal Marşı'nın şairi"], [3, "Halide Edib Adıvar", "Sultanahmet Mitingi'nde konuşan yazar"], [3, "Kara Fatma", "Milis müfrezesi komutanı olan kadın kahraman"], [3, "Seyit Onbaşı", "Çanakkale'de 215 kiloluk mermiyi taşıdı"]];
+const AREA={"1": "İşgaller ve Kurtuluşun İlk Adımları", "2": "TBMM ve Cepheler", "3": "Zafer, Cumhuriyet ve Kahramanlar", "4": "Haritalar ve Yön Bulma", "5": "Doğal Afetler"},ICON={"1": "⚓", "2": "🏛️", "3": "🎖️", "4": "🧭", "5": "🌋"},OFF=[];
+const P=[[1, "Mondros Ateşkesi", "İşgallerin başlamasına yol açan antlaşma"], [1, "19 Mayıs 1919", "Mustafa Kemal'in Samsun'a çıkışı"], [1, "Bandırma Vapuru", "Mustafa Kemal'i Samsun'a götüren gemi"], [1, "Amasya Genelgesi", "Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır"], [1, "Erzurum Kongresi", "Doğu illerinin temsilcileriyle toplanan kongre"], [1, "Sivas Kongresi", "Tüm cemiyetlerin birleştirildiği kongre"], [1, "Kuva-yi Milliye", "İşgallere karşı kurulan millî kuvvetler"], [1, "15 Mayıs 1919", "İzmir'in Yunanlılarca işgali"], [1, "Hasan Tahsin", "İzmir'de düşmana ilk kurşunu atan gazeteci"], [1, "Havza Genelgesi", "Halkı işgalleri protesto etmeye çağırdı"], [1, "Misak-ı Millî", "Millî sınırlarımızı belirleyen yemin"], [1, "Heyet-i Temsiliye", "Kongrelerde seçilen temsil kurulu"], [1, "16 Mart 1920", "İstanbul'un resmen işgali"], [2, "23 Nisan 1920", "TBMM'nin açılışı"], [2, "Doğu Cephesi", "Ermenilere karşı savaşılan cephe"], [2, "Kâzım Karabekir", "Doğu Cephesi komutanı"], [2, "Güney Cephesi", "Fransızlara karşı savaşılan cephe"], [2, "Batı Cephesi", "Yunanlılara karşı savaşılan cephe"], [2, "Sütçü İmam", "Maraş'ta direnişi başlatan kahraman"], [2, "Şahin Bey", "Antep savunmasının kahramanı"], [2, "İsmet Paşa", "I. ve II. İnönü Savaşlarının komutanı"], [2, "Sakarya Savaşı", "Mustafa Kemal'e Gazi unvanı kazandırdı"], [2, "Gümrü Antlaşması", "Doğu Cephesi'ni kapatan antlaşma"], [2, "Ankara Antlaşması", "Fransızlarla imzalanan, Güney Cephesi'ni kapatan antlaşma"], [2, "Tekâlif-i Millîye", "Halktan ordu için yardım istenen emirler"], [2, "Nene Hatun", "Erzurum'da Aziziye Tabyası'nı savunan kadın"], [2, "Şerife Bacı", "Cephane taşırken donarak şehit olan kahraman"], [3, "30 Ağustos 1922", "Başkomutanlık Meydan Muharebesi zaferi"], [3, "9 Eylül 1922", "İzmir'in kurtuluşu"], [3, "Mudanya Ateşkesi", "Savaşı silahla sona erdiren antlaşma"], [3, "Lozan Antlaşması", "Yeni Türk devletinin tapusu"], [3, "29 Ekim 1923", "Cumhuriyetin ilanı"], [3, "Ankara", "Yeni Türk devletinin başkenti"], [3, "Mustafa Kemal Atatürk", "İlk cumhurbaşkanımız"], [3, "İsmet İnönü", "İlk başbakanımız"], [3, "Fevzi Çakmak", "Genelkurmay başkanı olan mareşal"], [3, "Mehmet Akif Ersoy", "İstiklal Marşı'nın şairi"], [3, "Halide Edib Adıvar", "Sultanahmet Mitingi'nde konuşan yazar"], [3, "Kara Fatma", "Milis müfrezesi komutanı olan kadın kahraman"], [3, "Seyit Onbaşı", "Çanakkale'de 215 kiloluk mermiyi taşıdı"], [4, "Kuzey", "Pusula ibresinin gösterdiği yön"], [4, "Doğu", "Güneşin doğduğu yön"], [4, "Batı", "Güneşin battığı yön"], [4, "Güney", "Öğle vakti Güneş'in bulunduğu yön"], [4, "Kuzeydoğu", "Kuzey ile doğu arasındaki ara yön"], [4, "Güneybatı", "Güney ile batı arasındaki ara yön"], [4, "Pusula", "Yön bulmaya yarayan araç"], [4, "Kroki", "Bir yerin ölçüsüz, kuşbakışı basit çizimi"], [4, "Harita", "Yeryüzünün ölçekli, kuşbakışı çizimi"], [4, "Atlas", "Haritaların toplandığı kitap"], [4, "Lejant", "Haritadaki işaretlerin açıklaması"], [4, "Ölçek", "Haritanın ne kadar küçültüldüğünü gösterir"], [4, "Kutup Yıldızı", "Geceleri kuzeyi gösteren yıldız"], [4, "Yerküre", "Dünya'nın küçültülmüş modeli"], [4, "Mavi renk", "Fiziki haritada deniz ve gölleri gösterir"], [4, "Kahverengi", "Fiziki haritada yüksek dağları gösterir"], [5, "Deprem", "Yer kabuğunun sarsılması"], [5, "Sel", "Aşırı yağışla suların taşması"], [5, "Heyelan", "Toprağın yamaç aşağı kayması"], [5, "Çığ", "Büyük kar kütlesinin dağdan kayması"], [5, "Kuraklık", "Uzun süre yağış olmaması"], [5, "AFAD", "Afetlerle ilgilenen devlet kurumu"], [5, "112", "Acil çağrı numarası"], [5, "Çök-Kapan-Tutun", "Deprem anında korunma hareketi"], [5, "Toplanma alanı", "Afetten sonra gidilecek güvenli açık alan"], [5, "Afet çantası", "İçinde su, el feneri ve düdük bulunur"], [5, "Düdük", "Enkaz altında sesimizi duyurmaya yarar"], [5, "Artçı sarsıntı", "Ana depremden sonra gelen küçük sarsıntılar"], [5, "Ağaçlandırma", "Heyelanı ve erozyonu azaltır"], [5, "Tatbikat", "Afet anında yapılacakların provası"], [5, "Asansör", "Deprem sırasında asla kullanılmaz"]];
 const TEAMS={R:{col:"#e11d2e",dark:"#8f0b16",def:"Kırmızı Takım"},B:{col:"#1d6fe1",dark:"#0b3d8f",def:"Mavi Takım"}};
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -168,7 +168,7 @@ function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.to
 function goHome(){if(confirm("Oyundan çıkıp ayarlara dönülsün mü?")){clearInterval(tick);$("modal").classList.remove("on");show("home")}}
 function seg(id,key){document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");CFG[key]=+b.dataset.v;if(key==="n")drawTeams()})}
 seg("sgN","n");seg("sgR","r");seg("sgP","p");seg("sgC","c");
-function drawTeams(){const old=[...document.querySelectorAll("#teams input")].map(i=>i.value);$("teams").innerHTML=["R","B"].map((k,i)=>`<input id="tn${k}" maxlength="18" value="${old[i]||(CFG.n===1&&i===0?"Sınıfımız":TEAMS[k].def)}" style="background:${TEAMS[k].col};border-color:${TEAMS[k].dark}" class="${i<CFG.n?"":"off"}" ${i<CFG.n?"":"disabled"}>`).join("")}
+function drawTeams(){const old=[...document.querySelectorAll("#teams input")].map(i=>i.value);$("teams").innerHTML=["R","B"].map((k,i)=>`<span style="display:inline-flex;gap:6px;align-items:stretch"><input id="tn${k}" maxlength="18" value="${old[i]||(CFG.n===1&&i===0?"Sınıfımız":TEAMS[k].def)}" style="background:${TEAMS[k].col};border-color:${TEAMS[k].dark}" class="${i<CFG.n?"":"off"}" ${i<CFG.n?"":"disabled"}><button type="button" class="osk-btn" title="Ekran klavyesi" onclick="OSK.open(document.getElementById('tn${k}'))" ${i<CFG.n?"":"disabled"}>⌨️</button></span>`).join("")}
 drawTeams();
 $("areas").innerHTML=Object.keys(AREA).map(Number).map(a=>`<label class="chk"><input type="checkbox" class="ar" value="${a}" ${OFF.includes(a)?"":"checked"}> ${ICON[a]} <b>${a}.</b> ${AREA[a]}</label>`).join("");
 function setAll(v){document.querySelectorAll(".ar").forEach(c=>c.checked=!!v)}
@@ -295,6 +295,55 @@ function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("r
 function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*6;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,r:2+Math.random()*4,c:cols[i%cols.length],l:1,st:Math.random()<.35})}if(!loop){loop=true;requestAnimationFrame(fr)}}
 function star(x,y,r){cx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}cx.closePath();cx.fill()}
 function fr(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.16;p.vx*=.98;p.l-=.018;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;if(p.st)star(p.x,p.y,p.r*1.8);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}});cx.globalAlpha=1;if(parts.length)requestAnimationFrame(fr);else{loop=false;cx.clearRect(0,0,cv.width,cv.height)}}
+</script>
+<script>
+/* ===== Ekran klavyesi (Türkçe) — Hazırlayan: Ekrem KUŞÇU ===== */
+(function(){
+  const css=`.osk-btn{flex-shrink:0;border:none;cursor:pointer;font-size:1.5rem;border-radius:12px;background:linear-gradient(#ffe9a8,#ffc83d);color:#3b2a00;box-shadow:0 4px 0 #b8860b;padding:0 14px;font-family:inherit}
+.osk{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);z-index:99999;background:linear-gradient(#1f2547,#0e1230);border:3px solid #ffc83d;border-bottom:none;border-radius:22px 22px 0 0;padding:10px 12px 14px;box-shadow:0 -10px 40px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.3,1.2,.5,1);width:min(1100px,100vw);font-family:"Baloo 2","Segoe UI",Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.osk.on{transform:translate(-50%,0)}
+.osk .pv{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#fff;font-weight:800}
+.osk .pv span{flex:1;background:#fff;color:#16213e;border-radius:12px;padding:6px 14px;font-size:1.5rem;min-height:46px;white-space:nowrap;overflow:hidden}
+.osk .r{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.osk .r button{flex:1;max-width:76px;height:clamp(46px,7vh,62px);border:none;border-radius:12px;background:linear-gradient(#fff,#e4e7f3);color:#16213e;font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:800;box-shadow:0 4px 0 #9aa3c7;cursor:pointer;font-family:inherit}
+.osk .r button:active{transform:translateY(3px);box-shadow:0 1px 0 #9aa3c7}
+.osk .r button.w{max-width:none;flex:2.2;background:linear-gradient(#cbd5e1,#94a3b8)}
+.osk .r button.sp{max-width:none;flex:7}
+.osk .r button.ok{max-width:none;flex:2.4;background:linear-gradient(#4ade80,#16a34a);color:#fff;box-shadow:0 4px 0 #0f6b30}`;
+  const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+  const ROWS=["1234567890","QWERTYUIOPĞÜ","ASDFGHJKLŞİ","ZXCVBNMÖÇ."];
+  let el=null,target=null,caps=true;
+  function build(){
+    el=document.createElement("div");el.className="osk";
+    el.innerHTML=`<div class="pv">⌨️<span id="oskPv"></span></div>`+ROWS.map(r=>`<div class="r">${[...r].map(c=>`<button data-k="${c}">${c}</button>`).join("")}</div>`).join("")+
+      `<div class="r"><button class="w" data-k="CAPS">⇧ Aa</button><button class="sp" data-k=" ">boşluk</button><button class="w" data-k="BS">⌫ Sil</button><button class="ok" data-k="OK">✔ Tamam</button></div>`;
+    el.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b)return;e.preventDefault();press(b.dataset.k)});
+    document.body.appendChild(el);
+  }
+  function low(c){return c==="İ"?"i":c==="I"?"ı":c.toLocaleLowerCase("tr")}
+  function paint(){el.querySelectorAll("button[data-k]").forEach(b=>{const k=b.dataset.k;if(k.length===1&&/\p{L}/u.test(k))b.textContent=caps?k:low(k)});el.querySelector("#oskPv").textContent=target?target.value+"▏":""}
+  function press(k){
+    if(!target)return;const max=+target.maxLength>0?+target.maxLength:999;
+    if(k==="OK"){close();if(target.dataset.oskEnter){const f=window[target.dataset.oskEnter];if(typeof f==="function")f()}return}
+    if(k==="BS")target.value=target.value.slice(0,-1);
+    else if(k==="CAPS")caps=!caps;
+    else if(target.value.length<max){const ch=k.length===1&&/\p{L}/u.test(k)&&!caps?low(k):k;target.value+=ch;if(caps&&target.value.trim().length>0&&/\p{L}/u.test(k))caps=false;if(k===" ")caps=true}
+    target.dispatchEvent(new Event("input",{bubbles:true}));paint();
+  }
+  function open(t){if(!el)build();target=t;caps=!t.value||/\s$/.test(t.value);el.classList.add("on");paint()}
+  function close(){if(el)el.classList.remove("on")}
+  window.OSK={open,close};
+  const init=()=>{
+    document.querySelectorAll("input[data-osk]").forEach(inp=>{
+      const b=document.createElement("button");b.type="button";b.className="osk-btn";b.title="Ekran klavyesini aç";b.textContent="⌨️";
+      b.addEventListener("click",e=>{e.preventDefault();open(inp)});
+      const w=document.createElement("div");w.style.cssText="display:flex;gap:8px;align-items:stretch;width:100%";
+      inp.parentNode.insertBefore(w,inp);w.appendChild(inp);w.appendChild(b);inp.style.flex="1";inp.style.minWidth="0";
+    });
+  };
+  if(document.readyState==="loading")window.addEventListener("DOMContentLoaded",init);else init();
+})();
+
 </script>
 </body>
 </html>
